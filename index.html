@@ -1,182 +1,598 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portofolio Saya - Design, Video, & Ads Specialist</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- FontInter -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Wika - Digital Growth & Visual Specialist</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #1D1E2C;
+            --card-bg: #282A3A;
+            --card-border: #3D4856;
+            --text-main: #F5EBE6;
+            --text-muted: #B0B3C6;
+            --accent-peach: #E8AA8F;
+            --accent-sage: #889C9B;
+            --gradient-accent: linear-gradient(135deg, #E8AA8F 0%, #889C9B 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background-color: rgba(29, 30, 44, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--accent-peach);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-peach);
+        }
+
+        .btn-contact {
+            background: var(--gradient-accent);
+            color: #1D1E2C !important;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700 !important;
+            transition: 0.3s;
+        }
+
+        .btn-contact:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 10rem 8% 5rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            background: rgba(232, 170, 143, 0.15);
+            color: var(--accent-peach);
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(232, 170, 143, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span.peach { color: var(--accent-peach); }
+        .hero h1 span.sage { color: var(--accent-sage); }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: #1D1E2C;
+            padding: 0.8rem 1.8rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--accent-sage);
+            color: var(--accent-sage);
+            padding: 0.8rem 1.8rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-3px);
+        }
+
+        /* TOOLS & SOFTWARE */
+        .tools-section {
+            padding: 3rem 8%;
+            background-color: rgba(40, 42, 58, 0.4);
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .tools-section h3 {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 600;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .tool-card i {
+            color: var(--accent-peach);
+            font-size: 1.2rem;
+        }
+
+        /* SECTIONS COMMON */
+        section {
+            padding: 5rem 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* PORTFOLIO GRID */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-peach);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            background-color: #151622;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .portfolio-img img, .portfolio-img iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* PRICE LIST SECTION */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--accent-peach);
+            box-shadow: 0 10px 30px rgba(232, 170, 143, 0.1);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent-peach);
+            color: #1D1E2C;
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-peach);
+            margin: 1rem 0;
+        }
+
+        .pricing-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-features li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .pricing-features li i {
+            color: var(--accent-sage);
+        }
+
+        .pricing-btn {
+            display: block;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid var(--card-border);
+            transition: 0.3s;
+        }
+
+        .pricing-card.featured .pricing-btn, .pricing-btn:hover {
+            background: var(--gradient-accent);
+            color: #1D1E2C;
+            border: none;
+        }
+
+        /* CONTACT SECTION */
+        .contact-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--bg-color);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            transition: 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-peach);
+            transform: translateY(-3px);
+        }
+
+        .contact-item i {
+            font-size: 1.4rem;
+            color: var(--accent-peach);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2rem 8%;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
 </head>
-<body class="bg-slate-900 text-slate-100 antialiased">
+<body>
 
-  <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-800">
-    <div class="max-w-6xl mx-mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="#" class="text-xl font-bold tracking-wider text-indigo-400">NAMA<span class="text-white">KAMU</span></a>
-      <div class="space-x-6 hidden md:block text-sm font-semibold">
-        <a href="#about" class="hover:text-indigo-400 transition">Tentang</a>
-        <a href="#portfolio" class="hover:text-indigo-400 transition">Portofolio</a>
-        <a href="#contact" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition">Hubungi Saya</a>
-      </div>
-    </div>
-  </nav>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">PORTFOLIO<span>WIKA</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#portfolio">Hasil Karya</a></li>
+            <li><a href="#pricing">Price List</a></li>
+            <li><a href="https://wa.me/6285692993419" target="_blank" class="btn-contact"><i class="fab fa-whatsapp"></i> Hubungi Saya</a></li>
+        </ul>
+    </nav>
 
-  <!-- HERO SECTION -->
-  <section class="min-h-screen flex items-center justify-center pt-20 px-6 max-w-5xl mx-auto text-center">
-    <div>
-      <span class="text-xs font-bold tracking-widest text-indigo-400 uppercase bg-indigo-950/80 border border-indigo-800 px-3 py-1.5 rounded-full">Digital Growth & Visual Specialist</span>
-      <h1 class="text-4xl md:text-6xl font-extrabold mt-6 leading-tight">
-        Menghubungkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500">Desain Kreatif</span>, <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-yellow-400">Short Video</span>, & <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-indigo-400">Ads Management</span>
-      </h1>
-      <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg">
-        Membantu brand tumbuh dengan konten visual berdaya pikat tinggi dan strategi iklan berorientasi pada hasil (ROI).
-      </p>
-      <div class="mt-8 flex justify-center gap-4">
-        <a href="#portfolio" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-lg shadow-lg shadow-indigo-600/30 transition">Lihat Karya</a>
-        <a href="#contact" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-6 py-3 rounded-lg transition">Kontak Saya</a>
-      </div>
-    </div>
-  </section>
+    <!-- HERO SECTION -->
+    <section class="hero" id="about">
+        <span class="hero-badge"><i class="fas fa-sparkles"></i> Visual & Growth Specialist</span>
+        <h1>Menghubungkan <span class="peach">Desain Kreatif</span>, <span class="sage">Short Video</span>, & Ads Management</h1>
+        <p>Membantu brand milikmu tumbuh secara visual dan finansial lewat konten berkualitas tinggi serta strategi iklan yang terukur.</p>
+        <div class="hero-cta">
+            <a href="#portfolio" class="btn-primary">Lihat Karya</a>
+            <a href="#pricing" class="btn-secondary">Cek Price List</a>
+        </div>
+    </section>
 
-  <!-- PORTOFOLIO SECTION (WITH TABS) -->
-  <section id="portfolio" class="py-20 px-6 max-w-6xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold">Portofolio Kunci</h2>
-      <p class="text-slate-400 mt-2">Pilih kategori di bawah untuk mengeksplorasi karya saya.</p>
-      
-      <!-- Tab Buttons -->
-      <div class="flex flex-wrap justify-center gap-3 mt-8">
-        <button onclick="filterPortfolio('ads')" id="btn-ads" class="tab-btn active-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white">Ads Management</button>
-        <button onclick="filterPortfolio('video')" id="btn-video" class="tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">Short Video Editing</button>
-        <button onclick="filterPortfolio('design')" id="btn-design" class="tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">Graphic Design</button>
-      </div>
+    <!-- TOOLS & SOFTWARE SECTION -->
+    <div class="tools-section">
+        <h3>Tools & Software Yang Saya Gunakan</h3>
+        <div class="tools-grid">
+            <div class="tool-card"><i class="fab fa-figma"></i> Figma</div>
+            <div class="tool-card"><i class="fas fa-pen-nib"></i> Canva</div>
+            <div class="tool-card"><i class="fas fa-video"></i> CapCut</div>
+            <div class="tool-card"><i class="fas fa-film"></i> Filmora</div>
+            <div class="tool-card"><i class="fas fa-vector-square"></i> Affinity</div>
+            <div class="tool-card"><i class="fab fa-facebook"></i> Meta Ads Manager</div>
+            <div class="tool-card"><i class="fab fa-tiktok"></i> TikTok Ads Manager</div>
+        </div>
     </div>
 
-    <!-- 1. ADS MANAGEMENT CONTENT -->
-    <div id="content-ads" class="portfolio-category grid md:grid-cols-2 gap-8">
-      <!-- Case Study Card 1 -->
-      <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-6 hover:border-indigo-500 transition">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold text-indigo-400 uppercase tracking-wide">Meta Ads Campaign</span>
-          <span class="text-xs bg-green-500/20 text-green-400 border border-green-500/30 px-2 py-1 rounded">ROAS 4.8x</span>
+    <!-- HASIL KARYA (PORTFOLIO) SECTION -->
+    <section id="portfolio">
+        <div class="section-title">
+            <h2>Showcase Hasil Karya</h2>
+            <p>Kumpulan desain visual dan contoh video editing yang telah saya buat</p>
         </div>
-        <h3 class="text-xl font-bold mt-3">Skincare Brand Scale-Up</h3>
-        <p class="text-slate-400 text-sm mt-2">Meningkatkan penjualan produk perawatan wajah melalui optimasi penargetan dan A/B testing ad creative.</p>
-        <div class="mt-6 pt-4 border-t border-slate-700/50 grid grid-cols-3 gap-2 text-center">
-          <div><p class="text-xs text-slate-400">Spent</p><p class="font-bold text-slate-200">Rp 15Jt</p></div>
-          <div><p class="text-xs text-slate-400">Revenue</p><p class="font-bold text-green-400">Rp 72Jt</p></div>
-          <div><p class="text-xs text-slate-400">CTR</p><p class="font-bold text-indigo-400">3.4%</p></div>
-        </div>
-      </div>
 
-      <!-- Case Study Card 2 -->
-      <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-6 hover:border-indigo-500 transition">
-        <div class="flex justify-between items-start">
-          <span class="text-xs font-bold text-indigo-400 uppercase tracking-wide">TikTok Ads</span>
-          <span class="text-xs bg-green-500/20 text-green-400 border border-green-500/30 px-2 py-1 rounded">Lower CPA 35%</span>
-        </div>
-        <h3 class="text-xl font-bold mt-3">F&B Lead Generation</h3>
-        <p class="text-slate-400 text-sm mt-2">Menjalankan kampanye lead generation untuk kemitraan franchise dengan konten Spark Ads berdurasi singkat.</p>
-        <div class="mt-6 pt-4 border-t border-slate-700/50 grid grid-cols-3 gap-2 text-center">
-          <div><p class="text-xs text-slate-400">Leads</p><p class="font-bold text-slate-200">450+</p></div>
-          <div><p class="text-xs text-slate-400">CPL</p><p class="font-bold text-green-400">Rp 12K</p></div>
-          <div><p class="text-xs text-slate-400">Conversions</p><p class="font-bold text-indigo-400">12%</p></div>
-        </div>
-      </div>
-    </div>
+        <div class="portfolio-grid">
+            <!-- Contoh Slot Design 1 -->
+            <div class="portfolio-card">
+                <div class="portfolio-img">
+                    <i class="fas fa-image"></i>
+                    <!-- Ganti ikon di atas dengan link gambar desainmu: -->
+                    <!-- <img src="link-gambar-desainmu.jpg" alt="Desain Poster"> -->
+                </div>
+                <div class="portfolio-info">
+                    <h4>Desain Promotional Feed</h4>
+                    <p>Desain visual feed sosial media untuk campaign produk makanan/beverage.</p>
+                </div>
+            </div>
 
-    <!-- 2. SHORT VIDEO CONTENT -->
-    <div id="content-video" class="portfolio-category hidden grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-      <!-- Video Item 1 -->
-      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
-        <div class="aspect-[9/16] bg-slate-900 relative flex items-center justify-center">
-          <!-- Ganti src iframe di bawah dengan link Embed video kamu (TikTok/YouTube Shorts/Reels) -->
-          <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Short Video Example" frameborder="0" allowfullscreen></iframe>
-        </div>
-        <div class="p-4">
-          <h4 class="font-bold text-base">Hook-Driven TikTok Editing</h4>
-          <p class="text-xs text-slate-400 mt-1">Total Views: 500K+ | CapCut & Premiere Pro</p>
-        </div>
-      </div>
+            <!-- Contoh Slot Video 1 -->
+            <div class="portfolio-card">
+                <div class="portfolio-img">
+                    <i class="fas fa-play-circle"></i>
+                    <!-- Kamu bisa embed video TikTok/YouTube Shorts di sini -->
+                </div>
+                <div class="portfolio-info">
+                    <h4>Short Video Reals/TikTok</h4>
+                    <p>Editing video pendek promosi produk dengan tempo cepat dan hook menarik.</p>
+                </div>
+            </div>
 
-      <!-- Video Item 2 -->
-      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
-        <div class="aspect-[9/16] bg-slate-900 relative flex items-center justify-center">
-          <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Short Video Example" frameborder="0" allowfullscreen></iframe>
+            <!-- Contoh Slot Design 2 -->
+            <div class="portfolio-card">
+                <div class="portfolio-img">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <div class="portfolio-info">
+                    <h4>Ads Creative Banner</h4>
+                    <p>Desain banner iklan Meta Ads yang dioptimalkan untuk rasio konversi tinggi (CTR).</p>
+                </div>
+            </div>
         </div>
-        <div class="p-4">
-          <h4 class="font-bold text-base">Instagram Reels Storytelling</h4>
-          <p class="text-xs text-slate-400 mt-1">Retention Rate: 68% | After Effects</p>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- 3. GRAPHIC DESIGN CONTENT -->
-    <div id="content-design" class="portfolio-category hidden grid sm:grid-cols-2 md:grid-cols-3 gap-6">
-      <!-- Design Item 1 -->
-      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 group">
-        <div class="aspect-square bg-slate-700 relative overflow-hidden">
-          <img src="https://via.placeholder.com/600x600?text=Carousel+Design" alt="Social Media Design" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+    <!-- PRICE LIST SECTION -->
+    <section id="pricing">
+        <div class="section-title">
+            <h2>Layanan & Price List</h2>
+            <p>Pilih paket layanan yang sesuai dengan kebutuhan pengembangan bisnis kamu</p>
         </div>
-        <div class="p-4">
-          <h4 class="font-bold text-base">Social Media Carousel</h4>
-          <p class="text-xs text-slate-400 mt-1">Figma & Photoshop</p>
-        </div>
-      </div>
 
-      <!-- Design Item 2 -->
-      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 group">
-        <div class="aspect-square bg-slate-700 relative overflow-hidden">
-          <img src="https://via.placeholder.com/600x600?text=High+Converting+Banner" alt="Ad Banner Design" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-        </div>
-        <div class="p-4">
-          <h4 class="font-bold text-base">Meta High-Converting Ad Banners</h4>
-          <p class="text-xs text-slate-400 mt-1">Photoshop & Illustrator</p>
-        </div>
-      </div>
-    </div>
-  </section>
+        <div class="pricing-grid">
+            <!-- Paket 1: Design & Content -->
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Design & Visual</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Cocok untuk branding harian sosial media</p>
+                    <div class="pricing-price">Mulai Rp 500k <span>/paket</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Desain Feed & Story (Canva/Figma)</li>
+                    <li><i class="fas fa-check"></i> Export High Resolution</li>
+                    <li><i class="fas fa-check"></i> Revisi hingga 2x</li>
+                    <li><i class="fas fa-check"></i> Pengerjaan 2-3 Hari</li>
+                </ul>
+                <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Design%20%26%20Visual" target="_blank" class="pricing-btn">Pesan Paket</a>
+            </div>
 
-  <!-- ABOUT & TOOLS SECTION -->
-  <section id="about" class="py-20 bg-slate-800/30 border-y border-slate-800">
-    <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <h2 class="text-3xl font-bold">Tentang Saya</h2>
-        <p class="text-slate-300 mt-4 leading-relaxed">
-          Saya menggabungkan seni visual dan strategi pemasaran berbasis data. Pendekatan saya berfokus pada pembuatan materi kreatif yang tidak hanya estetik, tetapi juga memicu konversi dan interaksi audiens.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-lg font-bold text-indigo-400 mb-4">Tools & Software</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Meta Ads Manager</span>
-          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">TikTok Ads Manager</span>
-          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Adobe Premiere Pro</span>
-          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">After Effects</span>
-          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Photoshop</span>
-          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Figma</span>
-          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">CapCut</span>
+            <!-- Paket 2: Short Video Editing (Featured) -->
+            <div class="pricing-card featured">
+                <span class="pricing-badge">POPULER</span>
+                <div class="pricing-header">
+                    <h3>Short Video Editing</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Video Reels/TikTok berkualiatas tinggi</p>
+                    <div class="pricing-price">Mulai Rp 750k <span>/paket</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Cut & Editing CapCut/Filmora</li>
+                    <li><i class="fas fa-check"></i> Dynamic Subtitle & Captions</li>
+                    <li><i class="fas fa-check"></i> Sound Effect & Trending Audio</li>
+                    <li><i class="fas fa-check"></i> Revisi 2x</li>
+                </ul>
+                <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Short%20Video%20Editing" target="_blank" class="pricing-btn">Pesan Paket</a>
+            </div>
+
+            <!-- Paket 3: Ads Optimization -->
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Ads Management</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Optimasi iklan Meta & TikTok Ads</p>
+                    <div class="pricing-price">Mulai Rp 1.5M <span>/bulan</span></div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Setup Meta / TikTok Ads Manager</li>
+                    <li><i class="fas fa-check"></i> Targeting & Pixel Setup</li>
+                    <li><i class="fas fa-check"></i> Monitoring & Optimization</li>
+                    <li><i class="fas fa-check"></i> Laporan Performa Mingguan</li>
+                </ul>
+                <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Ads%20Management" target="_blank" class="pricing-btn">Pesan Paket</a>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER / CONTACT -->
-  <footer id="contact" class="py-16 text-center max-w-4xl mx-auto px-6">
-    <h2 class="text-3xl font-bold">Mari Berkolaborasi!</h2>
-    <p class="text-slate-400 mt-2">Punya proyek atau ingin mendiskusikan pertumbuhan brand kamu?</p>
-    <div class="mt-8 flex justify-center gap-4">
-      <a href="mailto:emailkamu@gmail.com" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-lg transition">Kirim Email</a>
-      <a href="https://wa.me/628123456789" target="_blank" class="bg-green-600 hover:bg-green-500 text-white font-bold px-6 py-3 rounded-lg transition">WhatsApp</a>
-    </div>
-    <p class="text-xs text-slate-500 mt-12">&copy; 2026 Nama Kamu. All rights reserved.</p>
-  </footer>
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="contact-box">
+            <h2>Mulai Kolaborasi Sekarang</h2>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Punya ide project atau ingin konsultasi kebutuhan iklan dan visual tokomu? Hubungi saya langsung!</p>
+            
+            <div class="contact-links">
+                <a href="https://wa.me/6285692993419" target="_blank" class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div style="text-align: left;">
+                        <small style="color: var(--text-muted); display: block;">WhatsApp</small>
+                        <strong>0856 9299 3419</strong>
+                    </div>
+                </a>
 
-  <script src="script.js"></script>
+                <a href="mailto:historyink.id@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div style="text-align: left;">
+                        <small style="color: var(--text-muted); display: block;">Email</small>
+                        <strong>historyink.id@gmail.com</strong>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Portfolio Wika. All rights reserved.</p>
+    </footer>
+
 </body>
 </html>
