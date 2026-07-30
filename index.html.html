@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Saya - Design, Video, & Ads Specialist</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontInter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-800">
+    <div class="max-w-6xl mx-mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-xl font-bold tracking-wider text-indigo-400">NAMA<span class="text-white">KAMU</span></a>
+      <div class="space-x-6 hidden md:block text-sm font-semibold">
+        <a href="#about" class="hover:text-indigo-400 transition">Tentang</a>
+        <a href="#portfolio" class="hover:text-indigo-400 transition">Portofolio</a>
+        <a href="#contact" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg transition">Hubungi Saya</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="min-h-screen flex items-center justify-center pt-20 px-6 max-w-5xl mx-auto text-center">
+    <div>
+      <span class="text-xs font-bold tracking-widest text-indigo-400 uppercase bg-indigo-950/80 border border-indigo-800 px-3 py-1.5 rounded-full">Digital Growth & Visual Specialist</span>
+      <h1 class="text-4xl md:text-6xl font-extrabold mt-6 leading-tight">
+        Menghubungkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500">Desain Kreatif</span>, <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-yellow-400">Short Video</span>, & <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-indigo-400">Ads Management</span>
+      </h1>
+      <p class="mt-6 text-slate-400 max-w-2xl mx-auto text-lg">
+        Membantu brand tumbuh dengan konten visual berdaya pikat tinggi dan strategi iklan berorientasi pada hasil (ROI).
+      </p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="#portfolio" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-lg shadow-lg shadow-indigo-600/30 transition">Lihat Karya</a>
+        <a href="#contact" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-6 py-3 rounded-lg transition">Kontak Saya</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTOFOLIO SECTION (WITH TABS) -->
+  <section id="portfolio" class="py-20 px-6 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold">Portofolio Kunci</h2>
+      <p class="text-slate-400 mt-2">Pilih kategori di bawah untuk mengeksplorasi karya saya.</p>
+      
+      <!-- Tab Buttons -->
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <button onclick="filterPortfolio('ads')" id="btn-ads" class="tab-btn active-tab px-5 py-2.5 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white">Ads Management</button>
+        <button onclick="filterPortfolio('video')" id="btn-video" class="tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">Short Video Editing</button>
+        <button onclick="filterPortfolio('design')" id="btn-design" class="tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition bg-slate-800 text-slate-300 hover:bg-slate-700">Graphic Design</button>
+      </div>
+    </div>
+
+    <!-- 1. ADS MANAGEMENT CONTENT -->
+    <div id="content-ads" class="portfolio-category grid md:grid-cols-2 gap-8">
+      <!-- Case Study Card 1 -->
+      <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-6 hover:border-indigo-500 transition">
+        <div class="flex justify-between items-start">
+          <span class="text-xs font-bold text-indigo-400 uppercase tracking-wide">Meta Ads Campaign</span>
+          <span class="text-xs bg-green-500/20 text-green-400 border border-green-500/30 px-2 py-1 rounded">ROAS 4.8x</span>
+        </div>
+        <h3 class="text-xl font-bold mt-3">Skincare Brand Scale-Up</h3>
+        <p class="text-slate-400 text-sm mt-2">Meningkatkan penjualan produk perawatan wajah melalui optimasi penargetan dan A/B testing ad creative.</p>
+        <div class="mt-6 pt-4 border-t border-slate-700/50 grid grid-cols-3 gap-2 text-center">
+          <div><p class="text-xs text-slate-400">Spent</p><p class="font-bold text-slate-200">Rp 15Jt</p></div>
+          <div><p class="text-xs text-slate-400">Revenue</p><p class="font-bold text-green-400">Rp 72Jt</p></div>
+          <div><p class="text-xs text-slate-400">CTR</p><p class="font-bold text-indigo-400">3.4%</p></div>
+        </div>
+      </div>
+
+      <!-- Case Study Card 2 -->
+      <div class="bg-slate-800/50 border border-slate-700/60 rounded-xl p-6 hover:border-indigo-500 transition">
+        <div class="flex justify-between items-start">
+          <span class="text-xs font-bold text-indigo-400 uppercase tracking-wide">TikTok Ads</span>
+          <span class="text-xs bg-green-500/20 text-green-400 border border-green-500/30 px-2 py-1 rounded">Lower CPA 35%</span>
+        </div>
+        <h3 class="text-xl font-bold mt-3">F&B Lead Generation</h3>
+        <p class="text-slate-400 text-sm mt-2">Menjalankan kampanye lead generation untuk kemitraan franchise dengan konten Spark Ads berdurasi singkat.</p>
+        <div class="mt-6 pt-4 border-t border-slate-700/50 grid grid-cols-3 gap-2 text-center">
+          <div><p class="text-xs text-slate-400">Leads</p><p class="font-bold text-slate-200">450+</p></div>
+          <div><p class="text-xs text-slate-400">CPL</p><p class="font-bold text-green-400">Rp 12K</p></div>
+          <div><p class="text-xs text-slate-400">Conversions</p><p class="font-bold text-indigo-400">12%</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. SHORT VIDEO CONTENT -->
+    <div id="content-video" class="portfolio-category hidden grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- Video Item 1 -->
+      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
+        <div class="aspect-[9/16] bg-slate-900 relative flex items-center justify-center">
+          <!-- Ganti src iframe di bawah dengan link Embed video kamu (TikTok/YouTube Shorts/Reels) -->
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Short Video Example" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="p-4">
+          <h4 class="font-bold text-base">Hook-Driven TikTok Editing</h4>
+          <p class="text-xs text-slate-400 mt-1">Total Views: 500K+ | CapCut & Premiere Pro</p>
+        </div>
+      </div>
+
+      <!-- Video Item 2 -->
+      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
+        <div class="aspect-[9/16] bg-slate-900 relative flex items-center justify-center">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Short Video Example" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="p-4">
+          <h4 class="font-bold text-base">Instagram Reels Storytelling</h4>
+          <p class="text-xs text-slate-400 mt-1">Retention Rate: 68% | After Effects</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. GRAPHIC DESIGN CONTENT -->
+    <div id="content-design" class="portfolio-category hidden grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- Design Item 1 -->
+      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 group">
+        <div class="aspect-square bg-slate-700 relative overflow-hidden">
+          <img src="https://via.placeholder.com/600x600?text=Carousel+Design" alt="Social Media Design" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+        </div>
+        <div class="p-4">
+          <h4 class="font-bold text-base">Social Media Carousel</h4>
+          <p class="text-xs text-slate-400 mt-1">Figma & Photoshop</p>
+        </div>
+      </div>
+
+      <!-- Design Item 2 -->
+      <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 group">
+        <div class="aspect-square bg-slate-700 relative overflow-hidden">
+          <img src="https://via.placeholder.com/600x600?text=High+Converting+Banner" alt="Ad Banner Design" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+        </div>
+        <div class="p-4">
+          <h4 class="font-bold text-base">Meta High-Converting Ad Banners</h4>
+          <p class="text-xs text-slate-400 mt-1">Photoshop & Illustrator</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & TOOLS SECTION -->
+  <section id="about" class="py-20 bg-slate-800/30 border-y border-slate-800">
+    <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl font-bold">Tentang Saya</h2>
+        <p class="text-slate-300 mt-4 leading-relaxed">
+          Saya menggabungkan seni visual dan strategi pemasaran berbasis data. Pendekatan saya berfokus pada pembuatan materi kreatif yang tidak hanya estetik, tetapi juga memicu konversi dan interaksi audiens.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-indigo-400 mb-4">Tools & Software</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Meta Ads Manager</span>
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">TikTok Ads Manager</span>
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Adobe Premiere Pro</span>
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">After Effects</span>
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Photoshop</span>
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">Figma</span>
+          <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-md text-sm font-medium">CapCut</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact" class="py-16 text-center max-w-4xl mx-auto px-6">
+    <h2 class="text-3xl font-bold">Mari Berkolaborasi!</h2>
+    <p class="text-slate-400 mt-2">Punya proyek atau ingin mendiskusikan pertumbuhan brand kamu?</p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a href="mailto:emailkamu@gmail.com" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-lg transition">Kirim Email</a>
+      <a href="https://wa.me/628123456789" target="_blank" class="bg-green-600 hover:bg-green-500 text-white font-bold px-6 py-3 rounded-lg transition">WhatsApp</a>
+    </div>
+    <p class="text-xs text-slate-500 mt-12">&copy; 2026 Nama Kamu. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
