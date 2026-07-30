@@ -1,0 +1,2 @@
+# portfoliowika
+Design, ShortVideoEditing, AdsManagement
