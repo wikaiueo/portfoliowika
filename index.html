@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Wika - Digital Growth & Visual Specialist</title>
+    <title>Portfolio Wika - Visual & Growth Specialist</title>
     <!-- Google Fonts & FontAwesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --bg-color: #FOE6DA;
+            --bg-color: #1D1E2C;
             --card-bg: #282A3A;
             --card-border: #3D4856;
             --text-main: #F5EBE6;
             --text-muted: #B0B3C6;
-            --accent-peach: #75070C;
+            --accent-peach: #E8AA8F;
             --accent-sage: #889C9B;
             --gradient-accent: linear-gradient(135deg, #E8AA8F 0%, #889C9B 100%);
         }
@@ -40,7 +40,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 1.2rem 8%;
-            background-color: rgba(29, 30, 44, 0.9);
+            background-color: rgba(29, 30, 44, 0.95);
             backdrop-filter: blur(10px);
             position: fixed;
             width: 100%;
@@ -81,10 +81,14 @@
         .btn-contact {
             background: var(--gradient-accent);
             color: #1D1E2C !important;
-            padding: 0.6rem 1.2rem;
+            padding: 0.6rem 1.4rem;
             border-radius: 20px;
             font-weight: 700 !important;
             transition: 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .btn-contact:hover {
@@ -168,7 +172,7 @@
         }
 
         .tools-section h3 {
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -223,7 +227,7 @@
         /* PORTFOLIO GRID */
         .portfolio-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
 
@@ -240,19 +244,18 @@
             border-color: var(--accent-peach);
         }
 
-        .portfolio-img {
+        .portfolio-media {
             width: 100%;
-            height: 220px;
+            height: 260px;
             background-color: #151622;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-muted);
-            font-size: 2rem;
             position: relative;
+            overflow: hidden;
         }
 
-        .portfolio-img img, .portfolio-img iframe {
+        .portfolio-media img, .portfolio-media video {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -291,9 +294,14 @@
             transition: 0.3s;
         }
 
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-peach);
+        }
+
         .pricing-card.featured {
             border: 2px solid var(--accent-peach);
-            box-shadow: 0 10px 30px rgba(232, 170, 143, 0.1);
+            box-shadow: 0 10px 30px rgba(232, 170, 143, 0.15);
         }
 
         .pricing-badge {
@@ -344,23 +352,23 @@
             color: var(--accent-sage);
         }
 
+        /* TOMBOL PRICE LIST BERWARNA (SAMAN DENGAN LIHAT KARYA) */
         .pricing-btn {
             display: block;
             text-align: center;
-            padding: 0.8rem;
+            padding: 0.85rem;
             border-radius: 12px;
-            background: rgba(255,255,255,0.05);
-            color: var(--text-main);
+            background: var(--gradient-accent);
+            color: #1D1E2C !important;
             text-decoration: none;
-            font-weight: 700;
-            border: 1px solid var(--card-border);
+            font-weight: 800;
             transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(232, 170, 143, 0.2);
         }
 
-        .pricing-card.featured .pricing-btn, .pricing-btn:hover {
-            background: var(--gradient-accent);
-            color: #1D1E2C;
-            border: none;
+        .pricing-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
         }
 
         /* CONTACT SECTION */
@@ -368,7 +376,7 @@
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 24px;
-            padding: 3rem 2rem;
+            padding: 3.5rem 2rem;
             text-align: center;
             max-width: 800px;
             margin: 0 auto;
@@ -386,23 +394,23 @@
             display: flex;
             align-items: center;
             gap: 0.8rem;
-            background: var(--bg-color);
-            padding: 1rem 1.5rem;
-            border-radius: 16px;
+            background: var(--gradient-accent);
+            color: #1D1E2C;
+            padding: 1rem 2rem;
+            border-radius: 50px;
             text-decoration: none;
-            color: var(--text-main);
-            border: 1px solid var(--card-border);
+            font-weight: 800;
             transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(232, 170, 143, 0.2);
         }
 
         .contact-item:hover {
-            border-color: var(--accent-peach);
             transform: translateY(-3px);
+            opacity: 0.95;
         }
 
         .contact-item i {
-            font-size: 1.4rem;
-            color: var(--accent-peach);
+            font-size: 1.3rem;
         }
 
         /* FOOTER */
@@ -461,44 +469,46 @@
     <!-- HASIL KARYA (PORTFOLIO) SECTION -->
     <section id="portfolio">
         <div class="section-title">
-            <h2>Showcase Hasil Karya</h2>
-            <p>Kumpulan desain visual dan contoh video editing yang telah saya buat</p>
+            <h2>Hasil Karya</h2>
+            <p>Showcase desain grafis, poster, dan short video editing yang telah dikerjakan</p>
         </div>
 
         <div class="portfolio-grid">
-            <!-- Contoh Slot Design 1 -->
+            <!-- Karya 1: Poster Design -->
             <div class="portfolio-card">
-                <div class="portfolio-img">
-                    <i class="fas fa-image"></i>
-                    <!-- Ganti ikon di atas dengan link gambar desainmu: -->
-                    <!-- <img src="link-gambar-desainmu.jpg" alt="Desain Poster"> -->
+                <div class="portfolio-media">
+                    <!-- Gantilah src di bawah ini dengan link/file poster kamu -->
+                    <img src="https://via.placeholder.com/600x800/282A3A/E8AA8F?text=Contoh+Poster+Desain" alt="Poster Design">
                 </div>
                 <div class="portfolio-info">
-                    <h4>Desain Promotional Feed</h4>
-                    <p>Desain visual feed sosial media untuk campaign produk makanan/beverage.</p>
+                    <h4>Desain Poster & Visual Branding</h4>
+                    <p>Desain visual promosi dengan komposisi warna dan tata letak yang menarik perhatian pembeli.</p>
                 </div>
             </div>
 
-            <!-- Contoh Slot Video 1 -->
+            <!-- Karya 2: Short Video Editing -->
             <div class="portfolio-card">
-                <div class="portfolio-img">
-                    <i class="fas fa-play-circle"></i>
-                    <!-- Kamu bisa embed video TikTok/YouTube Shorts di sini -->
+                <div class="portfolio-media">
+                    <!-- Kamu bisa pakai tag video ini jika punya file video MP4 -->
+                    <video controls poster="https://via.placeholder.com/600x800/282A3A/889C9B?text=Thumbnail+Video">
+                        <source src="video-kamu.mp4" type="video/mp4">
+                        Browser kamu tidak mendukung pemutaran video.
+                    </video>
                 </div>
                 <div class="portfolio-info">
-                    <h4>Short Video Reals/TikTok</h4>
-                    <p>Editing video pendek promosi produk dengan tempo cepat dan hook menarik.</p>
+                    <h4>Short Video Editing (Reels/TikTok)</h4>
+                    <p>Editing video pendek dinamis dengan teknik potongan presisi, subtitle, serta efek visual modern.</p>
                 </div>
             </div>
 
-            <!-- Contoh Slot Design 2 -->
+            <!-- Karya 3: Ads Creative Design -->
             <div class="portfolio-card">
-                <div class="portfolio-img">
-                    <i class="fas fa-bullhorn"></i>
+                <div class="portfolio-media">
+                    <img src="https://via.placeholder.com/600x800/282A3A/E8AA8F?text=Ads+Creative+Banner" alt="Ads Banner Design">
                 </div>
                 <div class="portfolio-info">
                     <h4>Ads Creative Banner</h4>
-                    <p>Desain banner iklan Meta Ads yang dioptimalkan untuk rasio konversi tinggi (CTR).</p>
+                    <p>Materi iklan gambar khusus Meta & TikTok Ads yang dioptimalkan untuk meningkatkan rasio klik (CTR).</p>
                 </div>
             </div>
         </div>
@@ -507,23 +517,23 @@
     <!-- PRICE LIST SECTION -->
     <section id="pricing">
         <div class="section-title">
-            <h2>Layanan & Price List</h2>
-            <p>Pilih paket layanan yang sesuai dengan kebutuhan pengembangan bisnis kamu</p>
+            <h2>Price List Layanan</h2>
+            <p>Pilih paket layanan yang paling sesuai dengan target dan kebutuhan bisnis kamu</p>
         </div>
 
         <div class="pricing-grid">
-            <!-- Paket 1: Design & Content -->
+            <!-- Paket 1: Design & Visual -->
             <div class="pricing-card">
                 <div class="pricing-header">
                     <h3>Design & Visual</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">Cocok untuk branding harian sosial media</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Branding visual harian untuk media sosial</p>
                     <div class="pricing-price">Mulai Rp 500k <span>/paket</span></div>
                 </div>
                 <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Desain Feed & Story (Canva/Figma)</li>
-                    <li><i class="fas fa-check"></i> Export High Resolution</li>
-                    <li><i class="fas fa-check"></i> Revisi hingga 2x</li>
-                    <li><i class="fas fa-check"></i> Pengerjaan 2-3 Hari</li>
+                    <li><i class="fas fa-check"></i> Desain Feed / Story / Poster</li>
+                    <li><i class="fas fa-check"></i> Export High Resolution (PNG/JPG)</li>
+                    <li><i class="fas fa-check"></i> Revisi 2x</li>
+                    <li><i class="fas fa-check"></i> Pengerjaan 2-3 Hari Kerja</li>
                 </ul>
                 <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Design%20%26%20Visual" target="_blank" class="pricing-btn">Pesan Paket</a>
             </div>
@@ -533,11 +543,11 @@
                 <span class="pricing-badge">POPULER</span>
                 <div class="pricing-header">
                     <h3>Short Video Editing</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">Video Reels/TikTok berkualiatas tinggi</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Video Reels/TikTok tingkatkan engagement</p>
                     <div class="pricing-price">Mulai Rp 750k <span>/paket</span></div>
                 </div>
                 <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Cut & Editing CapCut/Filmora</li>
+                    <li><i class="fas fa-check"></i> Cutting & Editing (CapCut/Filmora)</li>
                     <li><i class="fas fa-check"></i> Dynamic Subtitle & Captions</li>
                     <li><i class="fas fa-check"></i> Sound Effect & Trending Audio</li>
                     <li><i class="fas fa-check"></i> Revisi 2x</li>
@@ -554,9 +564,9 @@
                 </div>
                 <ul class="pricing-features">
                     <li><i class="fas fa-check"></i> Setup Meta / TikTok Ads Manager</li>
-                    <li><i class="fas fa-check"></i> Targeting & Pixel Setup</li>
-                    <li><i class="fas fa-check"></i> Monitoring & Optimization</li>
-                    <li><i class="fas fa-check"></i> Laporan Performa Mingguan</li>
+                    <li><i class="fas fa-check"></i> Targeting Audience & Pixel Setup</li>
+                    <li><i class="fas fa-check"></i> Monitoring & Optimasi Harian</li>
+                    <li><i class="fas fa-check"></i> Laporan Performa Iklan</li>
                 </ul>
                 <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Ads%20Management" target="_blank" class="pricing-btn">Pesan Paket</a>
             </div>
@@ -567,23 +577,19 @@
     <section id="contact">
         <div class="contact-box">
             <h2>Mulai Kolaborasi Sekarang</h2>
-            <p style="color: var(--text-muted); margin-top: 0.5rem;">Punya ide project atau ingin konsultasi kebutuhan iklan dan visual tokomu? Hubungi saya langsung!</p>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Ingin diskusi project atau konsultasi kebutuhan iklan & visual tokomu? Klik tombol di bawah ini!</p>
             
             <div class="contact-links">
+                <!-- WhatsApp Link (Tanpa Menampilkan Nomor) -->
                 <a href="https://wa.me/6285692993419" target="_blank" class="contact-item">
                     <i class="fab fa-whatsapp"></i>
-                    <div style="text-align: left;">
-                        <small style="color: var(--text-muted); display: block;">WhatsApp</small>
-                        <strong>0856 9299 3419</strong>
-                    </div>
+                    <span>Chat via WhatsApp</span>
                 </a>
 
+                <!-- Email Link (Tanpa Menampilkan Alamat Email) -->
                 <a href="mailto:historyink.id@gmail.com" class="contact-item">
                     <i class="fas fa-envelope"></i>
-                    <div style="text-align: left;">
-                        <small style="color: var(--text-muted); display: block;">Email</small>
-                        <strong>historyink.id@gmail.com</strong>
-                    </div>
+                    <span>Kirimkan Email</span>
                 </a>
             </div>
         </div>
