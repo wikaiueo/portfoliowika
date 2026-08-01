@@ -307,6 +307,41 @@
             margin-top: 3rem;
         }
 
+        /* CATEGORY TABS FOR PRICING */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gradient-accent);
+            color: #1D1E2C;
+            border-color: transparent;
+        }
+
+        .category-content {
+            display: none;
+        }
+
+        .category-content.active {
+            display: block;
+        }
+
         /* PRICE LIST / SERVICES SECTION */
         .pricing-grid {
             display: grid;
@@ -318,7 +353,7 @@
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 20px;
-            padding: 2.5rem 2rem;
+            padding: 2.2rem 1.8rem;
             position: relative;
             display: flex;
             flex-direction: column;
@@ -349,18 +384,36 @@
         }
 
         .pricing-header h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .pricing-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            min-height: 40px;
         }
 
         .pricing-price {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--accent-peach);
-            margin: 1rem 0;
+            margin: 1.2rem 0;
         }
 
-        .pricing-price span {
+        .price-strike {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .price-current {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-peach);
+            line-height: 1.1;
+        }
+
+        .price-unit {
             font-size: 0.85rem;
             color: var(--text-muted);
             font-weight: 400;
@@ -368,20 +421,36 @@
 
         .pricing-features {
             list-style: none;
-            margin: 1.5rem 0;
+            margin: 1.2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.2rem;
         }
 
         .pricing-features li {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 0.6rem;
         }
 
         .pricing-features li i {
             color: var(--accent-sage);
+            margin-top: 3px;
+        }
+
+        .pricing-meta {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-meta strong {
+            color: var(--text-main);
         }
 
         .pricing-btn {
@@ -466,9 +535,8 @@
         <div class="logo">PORTFOLIO<span>WIKA</span></div>
         <ul class="nav-links">
             <li><a href="#about">Tentang</a></li>
-            <li><a href="#services">Layanan</a></li>
+            <li><a href="#services">Layanan & Harga</a></li>
             <li><a href="#portfolio">Hasil Karya</a></li>
-            <li><a href="#services">Price List</a></li>
             <li><a href="https://wa.me/6285692993419" target="_blank" class="btn-contact"><i class="fab fa-whatsapp"></i> Hubungi Saya</a></li>
         </ul>
     </nav>
@@ -480,7 +548,7 @@
         <p>Membantu brand milikmu tumbuh secara visual dan finansial lewat konten kreatif berkualitas tinggi serta strategi digital marketing yang terukur.</p>
         <div class="hero-cta">
             <a href="#portfolio" class="btn-primary">Lihat Karya</a>
-            <a href="#services" class="btn-secondary">Cek Price List</a>
+            <a href="#services" class="btn-secondary">Cek Price List Promo</a>
         </div>
     </section>
 
@@ -546,7 +614,7 @@
             </a>
         </div>
 
-        <!-- Tombol Tambahan untuk Folder Drive Utama -->
+        <!-- Tombol Utama Folder Drive -->
         <div class="folder-cta-wrapper">
             <a href="https://drive.google.com/drive/folders/1uQlcS-GHw-YUrrvHKXRTrp_E8IzNALv-" target="_blank" class="btn-primary">
                 <i class="fab fa-google-drive"></i> Lihat Folder Portofolio Lengkap
@@ -557,61 +625,262 @@
     <!-- PRICE LIST & SERVICES SECTION -->
     <section id="services">
         <div class="section-title">
-            <h2>Layanan & Price List</h2>
-            <p>Solusi Digital Marketing Terpadu untuk Mendorong Growth Bisnis Kamu</p>
+            <h2>Daftar Harga & Paket Promo</h2>
+            <p>🔥 PROMO PERIODE AGUSTUS DISKON 50% OFF - Pilihan Layanan Terlengkap 🔥</p>
         </div>
 
-        <div class="pricing-grid">
-            <!-- Paket 1: Graphic Design -->
-            <div class="pricing-card">
-                <div class="pricing-header">
-                    <h3>Graphic Design</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">Kebutuhan visual & branding promosi bisnis</p>
-                    <div class="pricing-price">Mulai Rp 500k <span>/paket</span></div>
-                </div>
-                <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Desain Poster Promosi</li>
-                    <li><i class="fas fa-check"></i> Konten Feed Instagram</li>
-                    <li><i class="fas fa-check"></i> Desain Menu Restaurant</li>
-                    <li><i class="fas fa-check"></i> Banner Digital / Cetak</li>
-                    <li><i class="fas fa-check"></i> Desain Packaging / Kemasan</li>
-                </ul>
-                <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Graphic%20Design" target="_blank" class="pricing-btn">Pesan Paket Design</a>
-            </div>
+        <!-- CATEGORY TABS -->
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="switchCategory('graphic')"><i class="fas fa-palette"></i> Graphic Design</button>
+            <button class="tab-btn" onclick="switchCategory('video')"><i class="fas fa-video"></i> Video Editing</button>
+            <button class="tab-btn" onclick="switchCategory('meta')"><i class="fab fa-facebook"></i> Meta Ads</button>
+        </div>
 
-            <!-- Paket 2: Video Editing (Featured) -->
-            <div class="pricing-card featured">
-                <span class="pricing-badge">POPULER</span>
-                <div class="pricing-header">
-                    <h3>Video Editing</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">Format video pendek untuk engangement tinggi</p>
-                    <div class="pricing-price">Mulai Rp 750k <span>/paket</span></div>
+        <!-- CATEGORY 1: GRAPHIC DESIGN -->
+        <div id="cat-graphic" class="category-content active">
+            <div class="pricing-grid">
+                <!-- Poster -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Instagram Poster</h3>
+                        <p class="pricing-desc">Poster promosi profesional untuk promo produk, diskon, event, maupun branding.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-strike">Rp 50.000</span>
+                        <span class="price-current">Rp 25.000</span> <span class="price-unit">/desain</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 1 Desain Custom</li>
+                        <li><i class="fas fa-check"></i> High Res (1080x1350 px)</li>
+                        <li><i class="fas fa-check"></i> Format JPG & PNG</li>
+                        <li><i class="fas fa-check"></i> Maks. 2x Revisi Minor</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 1-2 hari kerja<br>
+                        <strong>Ketentuan:</strong> File PSD/AI tidak termasuk
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Instagram%20Poster" target="_blank" class="pricing-btn">Pesan Poster</a>
                 </div>
-                <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> TikTok Content Editing</li>
-                    <li><i class="fas fa-check"></i> Instagram Reels Video</li>
-                    <li><i class="fas fa-check"></i> YouTube Shorts Editing</li>
-                    <li><i class="fas fa-check"></i> Dynamic Subtitles & Sound FX</li>
-                    <li><i class="fas fa-check"></i> Format High Quality 1080p</li>
-                </ul>
-                <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Video%20Editing" target="_blank" class="pricing-btn">Pesan Paket Video</a>
-            </div>
 
-            <!-- Paket 3: Performance Ads & Growth -->
-            <div class="pricing-card">
-                <div class="pricing-header">
-                    <h3>Ads & Campaign Setup</h3>
-                    <p style="color: var(--text-muted); font-size: 0.85rem;">Optimasi iklan berbayar untuk hasil maksimal</p>
-                    <div class="pricing-price">Mulai Rp 1.5M <span>/bulan</span></div>
+                <!-- Feed Carousel (Featured) -->
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">PROMO 50%</span>
+                    <div class="pricing-header">
+                        <h3>Feed Carousel (5 Slides)</h3>
+                        <p class="pricing-desc">Konten carousel untuk tingkatkan engagement & menyampaikan informasi secara interaktif.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-strike">Rp 200.000</span>
+                        <span class="price-current">Rp 100.000</span> <span class="price-unit">/paket</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 5 Slide Desain Nyambung</li>
+                        <li><i class="fas fa-check"></i> Layout Storytelling Visual</li>
+                        <li><i class="fas fa-check"></i> Konsisten dengan Identitas Brand</li>
+                        <li><i class="fas fa-check"></i> Format JPG/PNG & 2x Revisi</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 2-3 hari kerja<br>
+                        <strong>Ketentuan:</strong> Penambahan slide dikenakan biaya
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Feed%20Carousel" target="_blank" class="pricing-btn">Pesan Carousel</a>
                 </div>
-                <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Meta Ads Management (FB/IG)</li>
-                    <li><i class="fas fa-check"></i> Campaign Setup & Strategy</li>
-                    <li><i class="fas fa-check"></i> Deep Audience Research</li>
-                    <li><i class="fas fa-check"></i> Daily Optimization & Scaling</li>
-                    <li><i class="fas fa-check"></i> Laporan Performa Iklan Berkala</li>
-                </ul>
-                <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20tertarik%20dengan%20Paket%20Ads%20Management" target="_blank" class="pricing-btn">Konsultasi Ads</a>
+
+                <!-- Banner -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Banner Promosi</h3>
+                        <p class="pricing-desc">Desain banner digital & cetak (Website, Marketplace, Spanduk, Roll Banner, Event).</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-strike">Rp 150.000</span>
+                        <span class="price-current">Rp 75.000</span> <span class="price-unit">/desain</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Desain Sesuai Ukuran Custom</li>
+                        <li><i class="fas fa-check"></i> Format Siap Cetak & Digital</li>
+                        <li><i class="fas fa-check"></i> File JPG, PNG, PDF</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 1-2 hari kerja<br>
+                        <strong>Syarat:</strong> Info ukuran sebelum pengerjaan
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Banner" target="_blank" class="pricing-btn">Pesan Banner</a>
+                </div>
+
+                <!-- Menu Restaurant -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Menu Restaurant</h3>
+                        <p class="pricing-desc">Desain menu makanan/minuman dengan tampilan profesional dan estetis.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-strike">Rp 300.000</span>
+                        <span class="price-current">Rp 150.000</span> <span class="price-unit">/desain</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Layout Menu Rapi & Jelas</li>
+                        <li><i class="fas fa-check"></i> Penyesuaian Warna Brand</li>
+                        <li><i class="fas fa-check"></i> Format Siap Cetak (JPG, PNG, PDF)</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 2-4 hari kerja<br>
+                        <strong>Syarat:</strong> Kirim daftar menu, harga & foto
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Menu%20Restaurant" target="_blank" class="pricing-btn">Pesan Menu</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY 2: VIDEO EDITING -->
+        <div id="cat-video" class="category-content">
+            <div class="pricing-grid">
+                <!-- Subtitle Only -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Subtitle Only</h3>
+                        <p class="pricing-desc">Penambahan subtitle rapi, tepat, dan mudah dibaca untuk meningkatkan retention pembeli.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-current">Rp 30.000</span> <span class="price-unit">/video</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Subtitle Bahasa Indonesia / Inggris</li>
+                        <li><i class="fas fa-check"></i> Sinkron Sempurna dengan Audio</li>
+                        <li><i class="fas fa-check"></i> Choice Font Profesional</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 1 hari kerja
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Subtitle%20Video" target="_blank" class="pricing-btn">Pesan Subtitle</a>
+                </div>
+
+                <!-- 1 TikTok / Reels Video -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>1 TikTok / Reels Video</h3>
+                        <p class="pricing-desc">Editing video pendek (TikTok, Instagram Reels, YouTube Shorts) durasi maks 60s.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-strike">Rp 100.000</span>
+                        <span class="price-current">Rp 50.000</span> <span class="price-unit">/video</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Dynamic Subtitle & Music</li>
+                        <li><i class="fas fa-check"></i> Color Adjustment & Transisi</li>
+                        <li><i class="fas fa-check"></i> Sound Effect & Export Full HD</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 1-2 hari kerja
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%201%20Short%20Video" target="_blank" class="pricing-btn">Pesan 1 Video</a>
+                </div>
+
+                <!-- Paket 3 Video -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Paket 3 Video Short</h3>
+                        <p class="pricing-desc">Lebih hemat untuk kebutuhan konten mingguan sosial mediamu.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-current">Rp 270.000</span> <span class="price-unit">/3 video</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 3 Video Short Editing</li>
+                        <li><i class="fas fa-check"></i> Subtitle & Sound Effects</li>
+                        <li><i class="fas fa-check"></i> Output High Quality Full HD</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 2-4 hari kerja
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Paket%203%20Video" target="_blank" class="pricing-btn">Pesan Paket 3 Video</a>
+                </div>
+
+                <!-- Paket 5 Video (Featured) -->
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">BEST VALUE</span>
+                    <div class="pricing-header">
+                        <h3>Paket 5 Video Short</h3>
+                        <p class="pricing-desc">Paket editing ideal untuk konsistensi konten brand skala lanjutan.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-current">Rp 450.000</span> <span class="price-unit">/5 video</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 5 Video Short Editing</li>
+                        <li><i class="fas fa-check"></i> Subtitle & Motion Sederhana</li>
+                        <li><i class="fas fa-check"></i> Color Correction & FX Transisi</li>
+                        <li><i class="fas fa-check"></i> Output High Quality Full HD</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Estimasi:</strong> 4-7 hari kerja
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Paket%205%20Video" target="_blank" class="pricing-btn">Pesan Paket 5 Video</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORY 3: META ADS -->
+        <div id="cat-meta" class="category-content">
+            <div class="pricing-grid">
+                <!-- Ads Audit -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Ads Audit</h3>
+                        <p class="pricing-desc">Evaluasi komprehensif untuk campaign iklan kamu yang sudah berjalan.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-current">Rp 250.000</span> <span class="price-unit">/audit</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Analisis Performa Iklan Aktif</li>
+                        <li><i class="fas fa-check"></i> Identifikasi Masalah / Kebocoran Budget</li>
+                        <li><i class="fas fa-check"></i> Rekomendasi Optimasi Performa</li>
+                        <li><i class="fas fa-check"></i> Laporan Evaluasi Singkat</li>
+                    </ul>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Ads%20Audit" target="_blank" class="pricing-btn">Audit Iklan Saya</a>
+                </div>
+
+                <!-- Audience Research -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Audience Research</h3>
+                        <p class="pricing-desc">Riset mendalam target audiens berdasarkan produk & tujuan bisnis.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-current">Rp 300.000</span> <span class="price-unit">/riset</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Pemetaan Target Audience Presisi</li>
+                        <li><i class="fas fa-check"></i> Interest & Demografi Research</li>
+                        <li><i class="fas fa-check"></i> Competitor Insight Analysis</li>
+                        <li><i class="fas fa-check"></i> Saran Strategi Targeting Iklan</li>
+                    </ul>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20pesan%20Audience%20Research" target="_blank" class="pricing-btn">Pesan Riset Audiens</a>
+                </div>
+
+                <!-- Monthly Optimization (Featured) -->
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">RECOMMENDED</span>
+                    <div class="pricing-header">
+                        <h3>Monthly Optimization</h3>
+                        <p class="pricing-desc">Optimasi berkala campaign Meta Ads agar ROAS & performa iklan selalu maksimal.</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-current">Rp 1.500.000</span> <span class="price-unit">/bulan</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Monitoring & Scaling Campaign</li>
+                        <li><i class="fas fa-check"></i> Optimasi Audiens & Budget</li>
+                        <li><i class="fas fa-check"></i> A/B Testing Sederhana</li>
+                        <li><i class="fas fa-check"></i> Laporan Performa Mingguan & Strategi</li>
+                    </ul>
+                    <div class="pricing-meta">
+                        <strong>Syarat:</strong> Akses Business Manager & Budget Iklan Aktif.<br>
+                        <em>*Harga diluar budget iklan Meta.</em>
+                    </div>
+                    <a href="https://wa.me/6285692993419?text=Halo%20Wika,%20saya%20mau%20konsultasi%20Monthly%20Optimization%20Meta%20Ads" target="_blank" class="pricing-btn">Konsultasi Ads Management</a>
+                </div>
             </div>
         </div>
     </section>
@@ -641,5 +910,25 @@
         <p>&copy; 2026 Portfolio Wika. All rights reserved.</p>
     </footer>
 
+    <!-- SCRIPT FOR TABS SWITCHING -->
+    <script>
+        function switchCategory(catName) {
+            // Remove active class from all buttons and contents
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.category-content').forEach(content => content.classList.remove('active'));
+
+            // Add active class to selected
+            if (catName === 'graphic') {
+                event.currentTarget.classList.add('active');
+                document.getElementById('cat-graphic').classList.add('active');
+            } else if (catName === 'video') {
+                event.currentTarget.classList.add('active');
+                document.getElementById('cat-video').classList.add('active');
+            } else if (catName === 'meta') {
+                event.currentTarget.classList.add('active');
+                document.getElementById('cat-meta').classList.add('active');
+            }
+        }
+    </script>
 </body>
 </html>
