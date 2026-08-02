@@ -35,7 +35,7 @@
             line-height: 1.6;
         }
 
-        /* NAVBAR */
+        /* NAVBAR (REVISI: TANPA TOMBOL HUBUNGI SAYA) */
         nav {
             display: flex;
             justify-content: space-between;
@@ -54,7 +54,7 @@
         }
 
         .nav-right {
-            display: flex; align-items: center; gap: 1.5rem;
+            display: flex; align-items: center; gap: 2rem;
         }
 
         .nav-links {
@@ -80,15 +80,6 @@
 
         .search-box input:focus { width: 210px; border-color: var(--accent-sage); }
         .search-box i { position: absolute; left: 0.8rem; color: var(--text-muted); font-size: 0.85rem; }
-
-        .btn-nav-order {
-            background: var(--accent-orange); color: var(--white) !important;
-            padding: 0.6rem 1.4rem; border-radius: 30px; font-weight: 700 !important;
-            border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
-            transition: 0.3s; box-shadow: 0 4px 12px rgba(224, 122, 95, 0.2);
-        }
-
-        .btn-nav-order:hover { background: var(--accent-orange-hover); transform: translateY(-2px); }
 
         /* HERO SECTION */
         .hero-section {
@@ -162,7 +153,7 @@
             transform: translateY(-3px);
         }
 
-        /* BANNER HIJAU REVISI: DUA BAGAN PENTING */
+        /* BANNER HIJAU */
         .hero-banner-green {
             background: var(--accent-sage);
             border-radius: 36px;
@@ -182,13 +173,13 @@
             padding-bottom: 0.5rem;
         }
 
-        .bantu-grid {
+        .bantu-grid, .why-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 0.8rem;
         }
 
-        .bantu-card {
+        .bantu-card, .why-item {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(8px);
             padding: 0.8rem 1rem;
@@ -200,27 +191,7 @@
             gap: 0.6rem;
         }
 
-        .bantu-card i { color: #A3E635; }
-
-        .why-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.8rem;
-        }
-
-        .why-item {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(8px);
-            padding: 0.8rem 1rem;
-            border-radius: 16px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .why-item i { color: #A3E635; }
+        .bantu-card i, .why-item i { color: #A3E635; }
 
         /* SECTION TITLES */
         section { padding: 4rem 8%; max-width: 1250px; margin: 0 auto; }
@@ -228,7 +199,7 @@
         .section-title h2 { font-size: 2.2rem; font-weight: 800; color: var(--accent-sage-dark); }
         .section-title p { color: var(--text-muted); margin-top: 0.4rem; }
 
-        /* PORTFOLIO GRID */
+        /* PORTFOLIO GRID & POPUP BUTTONS */
         .portfolio-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem;
         }
@@ -237,6 +208,7 @@
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 20px; overflow: hidden; text-decoration: none;
             color: var(--text-main); transition: 0.3s; display: flex; flex-direction: column;
+            cursor: pointer;
         }
 
         .portfolio-card:hover { transform: translateY(-5px); border-color: var(--accent-sage); }
@@ -257,17 +229,32 @@
             display: flex; align-items: center; gap: 0.4rem;
         }
 
-        /* BRANDS PARTNER LOGOS */
+        /* BRANDS PARTNER LOGOS (REVISI: UKURAN SERAGAM DAN RAPI) */
         .brands-section {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 28px; padding: 2.5rem; text-align: center; margin: 2rem 0;
         }
 
-        .brands-section h3 { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.8rem; }
-        .brands-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem; }
+        .brands-section h3 { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem; }
+        .brands-grid { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 3rem; 
+        }
         
+        .brand-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 50px;
+            width: 140px;
+        }
+
         .brand-logo-img {
-            max-height: 48px;
+            max-height: 40px;
+            max-width: 100%;
             width: auto;
             object-fit: contain;
             filter: grayscale(20%);
@@ -277,7 +264,7 @@
 
         .brand-logo-img:hover {
             filter: grayscale(0%);
-            transform: scale(1.05);
+            transform: scale(1.08);
         }
 
         /* CATEGORY TABS & PRICING */
@@ -339,7 +326,7 @@
         .comp-column ul li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
         .comp-column ul li i { color: var(--accent-sage); }
 
-        /* CONTACT INFO REVISI (HIDDEN ADDRESSES, PURE LINKS) */
+        /* CONTACT INFO REVISI (TEKS DIBUAT SINGKAT: Email, LinkedIn, Instagram) */
         .contact-info-card {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 28px; padding: 3rem; text-align: center;
@@ -350,16 +337,16 @@
         
         .info-pill {
             background: var(--white); border: 1px solid var(--card-border);
-            padding: 0.85rem 1.8rem; border-radius: 30px; color: var(--text-main);
+            padding: 0.85rem 2.2rem; border-radius: 30px; color: var(--text-main);
             text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; transition: 0.3s;
         }
 
         .info-pill:hover { border-color: var(--accent-sage); transform: translateY(-3px); }
 
-        /* MODALS */
+        /* MODALS POP-UP (GENERAL, ORDER, DETAIL, & MEDIA PREVIEW) */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(44, 53, 49, 0.65); backdrop-filter: blur(8px);
+            background: rgba(44, 53, 49, 0.75); backdrop-filter: blur(8px);
             z-index: 2000; display: flex; align-items: center; justify-content: center;
             opacity: 0; visibility: hidden; transition: 0.3s ease; padding: 1.5rem;
         }
@@ -372,10 +359,40 @@
             overflow-y: auto; padding: 2.2rem; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
 
+        /* MEDIA PREVIEW POP-UP STYLES */
+        .media-modal-container {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 24px; width: 100%; max-width: 800px; padding: 1.5rem;
+            position: relative; text-align: center;
+        }
+
+        .media-preview-box {
+            width: 100%;
+            max-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #000;
+        }
+
+        .media-preview-box img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
+        .media-preview-box video {
+            width: 100%;
+            max-height: 75vh;
+            outline: none;
+        }
+
         .modal-close {
             position: absolute; top: 1.2rem; right: 1.2rem;
             background: transparent; border: none; color: var(--text-muted);
-            font-size: 1.4rem; cursor: pointer;
+            font-size: 1.4rem; cursor: pointer; z-index: 10;
         }
 
         .modal-header h3 { font-size: 1.4rem; color: var(--accent-sage-dark); margin-bottom: 0.4rem; }
@@ -431,14 +448,11 @@
                 <i class="fas fa-search"></i>
                 <input type="text" placeholder="Cari layanan...">
             </div>
-
-            <button class="btn-nav-order" onclick="openOrderModal()"><i class="fab fa-whatsapp"></i> Hubungi Saya</button>
         </div>
     </nav>
 
     <!-- HERO SECTION -->
     <div class="hero-section" id="about">
-        <!-- 1. UTAMA (BAGAN PUTIH) -->
         <div class="hero-main-card">
             <span class="hero-badge"><i class="fas fa-sparkles"></i> Digital Marketing Specialist</span>
             <h1>Menghubungkan <span>Desain Kreatif</span>, Short Video, & Performance Ads</h1>
@@ -448,7 +462,6 @@
             </button>
         </div>
 
-        <!-- 2. REVISI BAGAN HIJAU (APA YANG BISA SAYA BANTU + MENGAPA BEKERJA BERSAMA SAYA) -->
         <div class="hero-banner-green">
             <div class="green-col">
                 <h3>Apa yang Bisa Saya Bantu?</h3>
@@ -472,95 +485,95 @@
         </div>
     </div>
 
-    <!-- HASIL KARYA (PORTOFOLIO OUTSIDE FILE REVISI) -->
+    <!-- PORTOFOLIO KARYA (REVISI: POP-UP LIGHTBOX PADA JENDELA YANG SAMA) -->
     <section id="portfolio">
         <div class="section-title">
             <h2>Portofolio Karya</h2>
-            <p>Klik karya di bawah untuk melihat hasil pengerjaan secara langsung</p>
+            <p>Klik karya di bawah untuk melihat preview langsung di pop-up modal</p>
         </div>
 
-        <!-- VIDEO SECTION -->
+        <!-- SHORT VIDEO CONTENT -->
         <h3 style="color:var(--accent-sage-dark); margin-bottom:1rem;"><i class="fas fa-video"></i> Short Video Content</h3>
         <div class="portfolio-grid" style="margin-bottom: 2.5rem;">
-            <a href="testimonijamaah.mp4" target="_blank" class="portfolio-card">
+            <div class="portfolio-card" onclick="openMediaModal('video', 'testimonijamaah.mp4', 'Testimoni Jamaah')">
                 <div class="portfolio-img"><i class="fas fa-play-circle"></i></div>
                 <div class="portfolio-info">
                     <h4>Testimoni Jamaah</h4>
                     <p>Video reels testimoni autentik untuk meningkatkan kredibilitas brand.</p>
-                    <span class="portfolio-link-btn">Tonton Video <i class="fas fa-external-link-alt"></i></span>
+                    <span class="portfolio-link-btn">Putar Video <i class="fas fa-play"></i></span>
                 </div>
-            </a>
+            </div>
 
-            <a href="ustad_abduh_unity.mp4" target="_blank" class="portfolio-card">
+            <div class="portfolio-card" onclick="openMediaModal('video', 'ustad_abduh_unity.mp4', 'Ustadz Abduh Unity')">
                 <div class="portfolio-img"><i class="fas fa-play-circle"></i></div>
                 <div class="portfolio-info">
                     <h4>Ustadz Abduh Unity</h4>
                     <p>Konten ceramah / pesan singkat dengan subtitle rapi dan transisi halus.</p>
-                    <span class="portfolio-link-btn">Tonton Video <i class="fas fa-external-link-alt"></i></span>
+                    <span class="portfolio-link-btn">Putar Video <i class="fas fa-play"></i></span>
                 </div>
-            </a>
+            </div>
 
-            <a href="kegiatan_umroh_akbar.mp4" target="_blank" class="portfolio-card">
+            <div class="portfolio-card" onclick="openMediaModal('video', 'kegiatan_umroh_akbar.mp4', 'Kegiatan Umroh Akbar')">
                 <div class="portfolio-img"><i class="fas fa-play-circle"></i></div>
                 <div class="portfolio-info">
                     <h4>Kegiatan Umroh Akbar</h4>
                     <p>Dokumentasi video event dengan pacing cinematic dan backsound pas.</p>
-                    <span class="portfolio-link-btn">Tonton Video <i class="fas fa-external-link-alt"></i></span>
+                    <span class="portfolio-link-btn">Putar Video <i class="fas fa-play"></i></span>
                 </div>
-            </a>
+            </div>
         </div>
 
-        <!-- POSTER & BANNER SECTION -->
+        <!-- POSTER & BANNER -->
         <h3 style="color:var(--accent-sage-dark); margin-bottom:1rem;"><i class="fas fa-palette"></i> Desain Poster & Banner</h3>
         <div class="portfolio-grid">
-            <a href="dzikir.png" target="_blank" class="portfolio-card">
+            <div class="portfolio-card" onclick="openMediaModal('image', 'dzikir.png', 'Poster Dzikir')">
                 <div class="portfolio-img"><i class="fas fa-image"></i></div>
                 <div class="portfolio-info">
                     <h4>Poster Dzikir</h4>
                     <p>Desain poster edukasi & materi islami yang estetis.</p>
-                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-search-plus"></i></span>
                 </div>
-            </a>
+            </div>
 
-            <a href="paketumroh.png" target="_blank" class="portfolio-card">
+            <div class="portfolio-card" onclick="openMediaModal('image', 'paketumroh.png', 'Poster Paket Umroh')">
                 <div class="portfolio-img"><i class="fas fa-image"></i></div>
                 <div class="portfolio-info">
                     <h4>Poster Paket Umroh</h4>
                     <p>Visual promosi penawaran produk jasa perjalanan.</p>
-                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-search-plus"></i></span>
                 </div>
-            </a>
+            </div>
 
-            <a href="posterfnb.png" target="_blank" class="portfolio-card">
+            <div class="portfolio-card" onclick="openMediaModal('image', 'posterfnb.png', 'Poster FnB')">
                 <div class="portfolio-img"><i class="fas fa-image"></i></div>
                 <div class="portfolio-info">
                     <h4>Poster FnB</h4>
                     <p>Desain promosi makanan & minuman menggugah selera.</p>
-                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-search-plus"></i></span>
                 </div>
-            </a>
+            </div>
 
-            <a href="banner.png" target="_blank" class="portfolio-card">
+            <div class="portfolio-card" onclick="openMediaModal('image', 'banner.png', 'Banner Promosi')">
                 <div class="portfolio-img"><i class="fas fa-bullhorn"></i></div>
                 <div class="portfolio-info">
                     <h4>Banner Promosi</h4>
                     <p>Banner promosi digital / cetak untuk campaign bisnis.</p>
-                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-search-plus"></i></span>
                 </div>
-            </a>
+            </div>
         </div>
     </section>
 
-    <!-- BRANDS PARTNER LOGO REVISI (GAMBAR LANGSUNG) -->
+    <!-- BRANDS PARTNER LOGO (REVISI: UKURAN PRESISI & KONSISTEN) -->
     <div style="max-width: 1250px; margin: 0 auto; padding: 0 8%;">
         <div class="brands-section">
             <h3>Brand & Partner Yang Pernah Bekerja Sama</h3>
             <div class="brands-grid">
-                <img src="pandawa.png" alt="Bengkel Pandawa" class="brand-logo-img">
-                <img src="unity.png" alt="Unity Tour" class="brand-logo-img">
-                <img src="media.png" alt="Meddia Ilmu" class="brand-logo-img">
-                <img src="chopchop.png" alt="Chop Chop" class="brand-logo-img">
-                <img src="mamayoo.png" alt="Mama Yid" class="brand-logo-img">
+                <div class="brand-item"><img src="pandawa.png" alt="Bengkel Pandawa" class="brand-logo-img"></div>
+                <div class="brand-item"><img src="unity.png" alt="Unity Tour" class="brand-logo-img"></div>
+                <div class="brand-item"><img src="media.png" alt="Meddia Ilmu" class="brand-logo-img"></div>
+                <div class="brand-item"><img src="chopchop.png" alt="Chop Chop" class="brand-logo-img"></div>
+                <div class="brand-item"><img src="mamayoo.png" alt="Mama Yid" class="brand-logo-img"></div>
             </div>
         </div>
     </div>
@@ -645,7 +658,7 @@
             </div>
         </div>
 
-        <!-- CATEGORY 2: VIDEO EDITING (DENGAN REVISI KETERANGAN BARU) -->
+        <!-- CATEGORY 2: VIDEO EDITING -->
         <div id="cat-video" class="category-content">
             <div class="pricing-grid">
                 <div class="pricing-card">
@@ -787,16 +800,16 @@
         </div>
     </section>
 
-    <!-- CONTACT INFO REVISI (TANPA TAMPILKAN ALAMAT TEKS LANGSUNG) -->
+    <!-- CONTACT INFO (REVISI: TEKS SINGKAT SURF) -->
     <section id="contact">
         <div class="contact-info-card">
             <h2>Informasi Kontak</h2>
             <p style="color:var(--text-muted);">Hubungi kami secara langsung melalui tautan resmi di bawah ini:</p>
             
             <div class="contact-info-list">
-                <a href="mailto:historyink.id@gmail.com" class="info-pill"><i class="fas fa-envelope" style="color:var(--accent-orange);"></i> Email Kami</a>
-                <a href="https://www.linkedin.com/in/dwika-putri-supandi-908b97237/" target="_blank" class="info-pill"><i class="fab fa-linkedin" style="color:#0A66C2;"></i> LinkedIn Profile</a>
-                <a href="https://www.instagram.com/kaworks" target="_blank" class="info-pill"><i class="fab fa-instagram" style="color:#E4405F;"></i> Instagram Portfolio</a>
+                <a href="mailto:historyink.id@gmail.com" class="info-pill"><i class="fas fa-envelope" style="color:var(--accent-orange);"></i> Email</a>
+                <a href="https://www.linkedin.com/in/dwika-putri-supandi-908b97237/" target="_blank" class="info-pill"><i class="fab fa-linkedin" style="color:#0A66C2;"></i> LinkedIn</a>
+                <a href="https://www.instagram.com/kaworks" target="_blank" class="info-pill"><i class="fab fa-instagram" style="color:#E4405F;"></i> Instagram</a>
             </div>
         </div>
     </section>
@@ -804,6 +817,15 @@
     <footer>
         <p>&copy; 2026 Portfolio Wika. All rights reserved.</p>
     </footer>
+
+    <!-- POP-UP MODAL PREVIEW MEDIA (JENDELA YANG SAMA) -->
+    <div class="modal-overlay" id="mediaModal">
+        <div class="media-modal-container">
+            <button class="modal-close" onclick="closeMediaModal()"><i class="fas fa-times"></i></button>
+            <h3 id="mediaTitle" style="color:var(--accent-sage-dark); margin-bottom: 1rem;">Preview Media</h3>
+            <div class="media-preview-box" id="mediaContainer"></div>
+        </div>
+    </div>
 
     <!-- MODAL DETAIL PAKET -->
     <div class="modal-overlay" id="detailModal">
@@ -892,11 +914,10 @@
         </div>
     </div>
 
-    <!-- SCRIPT LOGIC -->
+    <!-- SCRIPT LOGIC PERBAIKAN POP-UP & MEDIA -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAiJuHRpgWZP4wYmR6ZDn7Z_ytVHqUk_p8X1HFv5zvRg39bI20XZHHvBcUYBHUqrZCDg/exec";
 
-        // DATA PACKAGE DETAIL SESUAI DOKUMEN REVISI BARU
         const packageDetails = {
             poster: {
                 title: "Instagram Poster",
@@ -977,6 +998,28 @@
             }
         };
 
+        // MEDIA POP-UP FUNCTION
+        function openMediaModal(type, url, title) {
+            document.getElementById('mediaTitle').innerText = title;
+            const container = document.getElementById('mediaContainer');
+            
+            if (type === 'video') {
+                container.innerHTML = `<video controls autoplay style="max-height: 70vh; width: 100%; border-radius: 12px;"><source src="${url}" type="video/mp4">Browser kamu tidak mendukung video player.</video>`;
+            } else {
+                container.innerHTML = `<img src="${url}" alt="${title}" style="max-height: 70vh; width: auto; max-width: 100%; border-radius: 12px; object-fit: contain;">`;
+            }
+
+            document.getElementById('mediaModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMediaModal() {
+            const container = document.getElementById('mediaContainer');
+            container.innerHTML = '';
+            document.getElementById('mediaModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
         function switchCategory(catName, evt) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.category-content').forEach(content => content.classList.remove('active'));
@@ -1041,6 +1084,7 @@
         window.onclick = function(event) {
             if (event.target === document.getElementById('orderModal')) closeOrderModal();
             if (event.target === document.getElementById('detailModal')) closeDetailModal();
+            if (event.target === document.getElementById('mediaModal')) closeMediaModal();
         }
 
         function handleFormSubmission(event) {
