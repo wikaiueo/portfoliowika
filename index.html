@@ -90,7 +90,7 @@
 
         .btn-nav-order:hover { background: var(--accent-orange-hover); transform: translateY(-2px); }
 
-        /* HERO SECTION REDESIGN (1 PAGE MAIN CARD + BIGGER GREEN CARD BELOW) */
+        /* HERO SECTION */
         .hero-section {
             padding: 8rem 8% 2rem;
             max-width: 1250px;
@@ -106,7 +106,6 @@
             border-radius: 36px;
             padding: 4rem 3rem;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -161,55 +160,67 @@
         .btn-hero-orange:hover {
             background: var(--accent-orange-hover);
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(224, 122, 95, 0.4);
         }
 
-        /* BANNER HIJAU DI BAWAHNYA (LEBIH BESAR & ELEGAN) */
+        /* BANNER HIJAU REVISI: DUA BAGAN PENTING */
         .hero-banner-green {
             background: var(--accent-sage);
             border-radius: 36px;
             padding: 3.5rem;
             color: var(--white);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
             box-shadow: 0 15px 35px rgba(95, 122, 97, 0.2);
-            flex-wrap: wrap;
-            gap: 2rem;
         }
 
-        .banner-text h3 {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-weight: 700;
-            opacity: 0.9;
-            margin-bottom: 0.4rem;
-        }
-
-        .banner-text h2 {
-            font-size: 2.5rem;
+        .green-col h3 {
+            font-size: 1.4rem;
             font-weight: 800;
-            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            padding-bottom: 0.5rem;
         }
 
-        .banner-pills {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
+        .bantu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
         }
 
-        .pill-item {
-            background: rgba(255, 255, 255, 0.2);
+        .bantu-card {
+            background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(8px);
-            padding: 0.7rem 1.4rem;
-            border-radius: 25px;
-            font-size: 0.95rem;
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
             font-weight: 700;
-            display: inline-flex;
+            display: flex;
             align-items: center;
             gap: 0.6rem;
         }
+
+        .bantu-card i { color: #A3E635; }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .why-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .why-item i { color: #A3E635; }
 
         /* SECTION TITLES */
         section { padding: 4rem 8%; max-width: 1250px; margin: 0 auto; }
@@ -246,19 +257,27 @@
             display: flex; align-items: center; gap: 0.4rem;
         }
 
-        /* BRANDS COLLABORATION */
+        /* BRANDS PARTNER LOGOS */
         .brands-section {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 28px; padding: 2.5rem; text-align: center; margin: 2rem 0;
         }
 
-        .brands-section h3 { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
-        .brands-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.8rem; }
+        .brands-section h3 { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.8rem; }
+        .brands-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem; }
         
-        .brand-badge {
-            background: var(--white); border: 1px solid var(--card-border);
-            padding: 0.8rem 1.5rem; border-radius: 16px; font-weight: 800;
-            color: var(--accent-sage-dark); font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;
+        .brand-logo-img {
+            max-height: 48px;
+            width: auto;
+            object-fit: contain;
+            filter: grayscale(20%);
+            transition: 0.3s;
+            mix-blend-mode: multiply;
+        }
+
+        .brand-logo-img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
         }
 
         /* CATEGORY TABS & PRICING */
@@ -320,18 +339,18 @@
         .comp-column ul li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
         .comp-column ul li i { color: var(--accent-sage); }
 
-        /* CONTACT INFO SECTION */
+        /* CONTACT INFO REVISI (HIDDEN ADDRESSES, PURE LINKS) */
         .contact-info-card {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 28px; padding: 3rem; text-align: center;
         }
 
         .contact-info-card h2 { font-size: 2rem; color: var(--accent-sage-dark); margin-bottom: 0.5rem; }
-        .contact-info-list { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+        .contact-info-list { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
         
         .info-pill {
             background: var(--white); border: 1px solid var(--card-border);
-            padding: 0.8rem 1.6rem; border-radius: 30px; color: var(--text-main);
+            padding: 0.85rem 1.8rem; border-radius: 30px; color: var(--text-main);
             text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; transition: 0.3s;
         }
 
@@ -386,7 +405,7 @@
 
         @media (max-width: 900px) {
             .hero-main-card h1 { font-size: 2.1rem; }
-            .banner-text h2 { font-size: 1.8rem; }
+            .hero-banner-green { grid-template-columns: 1fr; }
             .nav-links, .search-box { display: none; }
             .ads-comparison-box { grid-template-columns: 1fr; }
         }
@@ -417,9 +436,9 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION (REVISED: FULL WIDTH WHITE CARD + BIGGER GREEN BANNER BELOW) -->
+    <!-- HERO SECTION -->
     <div class="hero-section" id="about">
-        <!-- 1. BAGAN PUTIH SATU HALAMAN (UTAMA) -->
+        <!-- 1. UTAMA (BAGAN PUTIH) -->
         <div class="hero-main-card">
             <span class="hero-badge"><i class="fas fa-sparkles"></i> Digital Marketing Specialist</span>
             <h1>Menghubungkan <span>Desain Kreatif</span>, Short Video, & Performance Ads</h1>
@@ -429,67 +448,119 @@
             </button>
         </div>
 
-        <!-- 2. BAGAN HIJAU DI BAWAHNYA (UKURAN LEBIH BESAR & PRESISI) -->
+        <!-- 2. REVISI BAGAN HIJAU (APA YANG BISA SAYA BANTU + MENGAPA BEKERJA BERSAMA SAYA) -->
         <div class="hero-banner-green">
-            <div class="banner-text">
-                <h3>Visual & Growth Specialist</h3>
-                <h2>Visual Estetis. Iklan Menghasilkan.</h2>
+            <div class="green-col">
+                <h3>Apa yang Bisa Saya Bantu?</h3>
+                <div class="bantu-grid">
+                    <div class="bantu-card"><i class="fas fa-check-circle"></i> Graphic Design</div>
+                    <div class="bantu-card"><i class="fas fa-check-circle"></i> Video Editing</div>
+                    <div class="bantu-card"><i class="fas fa-check-circle"></i> Meta Ads</div>
+                    <div class="bantu-card"><i class="fas fa-check-circle"></i> Social Media</div>
+                </div>
             </div>
-            <div class="banner-pills">
-                <div class="pill-item"><i class="fas fa-check-circle"></i> High Quality Design</div>
-                <div class="pill-item"><i class="fas fa-chart-line"></i> Meta Ads Expert</div>
+
+            <div class="green-col">
+                <h3>Mengapa Bekerja Bersama Saya?</h3>
+                <div class="why-grid">
+                    <div class="why-item"><i class="fas fa-star"></i> +2+ Tahun Pengalaman</div>
+                    <div class="why-item"><i class="fas fa-image"></i> 100+ Desain Dibuat</div>
+                    <div class="why-item"><i class="fas fa-bullhorn"></i> Meta Ads Campaign</div>
+                    <div class="why-item"><i class="fas fa-bolt"></i> Fast Response</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- HASIL KARYA (PORTOFOLIO OUTSIDE FILE) -->
+    <!-- HASIL KARYA (PORTOFOLIO OUTSIDE FILE REVISI) -->
     <section id="portfolio">
         <div class="section-title">
             <h2>Portofolio Karya</h2>
             <p>Klik karya di bawah untuk melihat hasil pengerjaan secara langsung</p>
         </div>
 
-        <div class="portfolio-grid">
-            <a href="https://drive.google.com/file/d/1ZV2KdwCIXNTc6EUSsHc7gEclaIUg-uSj/view?usp=drivesdk" target="_blank" class="portfolio-card">
+        <!-- VIDEO SECTION -->
+        <h3 style="color:var(--accent-sage-dark); margin-bottom:1rem;"><i class="fas fa-video"></i> Short Video Content</h3>
+        <div class="portfolio-grid" style="margin-bottom: 2.5rem;">
+            <a href="testimonijamaah.mp4" target="_blank" class="portfolio-card">
                 <div class="portfolio-img"><i class="fas fa-play-circle"></i></div>
                 <div class="portfolio-info">
-                    <h4>Short Video Editing (Reels/TikTok)</h4>
-                    <p>Editing video pendek dinamis dengan teknik potongan presisi, subtitle, serta efek visual modern.</p>
-                    <span class="portfolio-link-btn">Buka Video Langsung <i class="fas fa-external-link-alt"></i></span>
+                    <h4>Testimoni Jamaah</h4>
+                    <p>Video reels testimoni autentik untuk meningkatkan kredibilitas brand.</p>
+                    <span class="portfolio-link-btn">Tonton Video <i class="fas fa-external-link-alt"></i></span>
                 </div>
             </a>
 
-            <a href="https://drive.google.com/file/d/19XJGlTqui2gcler-dNlKIuZRs9VFw8WV/view?usp=drivesdk" target="_blank" class="portfolio-card">
+            <a href="ustad_abduh_unity.mp4" target="_blank" class="portfolio-card">
+                <div class="portfolio-img"><i class="fas fa-play-circle"></i></div>
+                <div class="portfolio-info">
+                    <h4>Ustadz Abduh Unity</h4>
+                    <p>Konten ceramah / pesan singkat dengan subtitle rapi dan transisi halus.</p>
+                    <span class="portfolio-link-btn">Tonton Video <i class="fas fa-external-link-alt"></i></span>
+                </div>
+            </a>
+
+            <a href="kegiatan_umroh_akbar.mp4" target="_blank" class="portfolio-card">
+                <div class="portfolio-img"><i class="fas fa-play-circle"></i></div>
+                <div class="portfolio-info">
+                    <h4>Kegiatan Umroh Akbar</h4>
+                    <p>Dokumentasi video event dengan pacing cinematic dan backsound pas.</p>
+                    <span class="portfolio-link-btn">Tonton Video <i class="fas fa-external-link-alt"></i></span>
+                </div>
+            </a>
+        </div>
+
+        <!-- POSTER & BANNER SECTION -->
+        <h3 style="color:var(--accent-sage-dark); margin-bottom:1rem;"><i class="fas fa-palette"></i> Desain Poster & Banner</h3>
+        <div class="portfolio-grid">
+            <a href="dzikir.png" target="_blank" class="portfolio-card">
                 <div class="portfolio-img"><i class="fas fa-image"></i></div>
                 <div class="portfolio-info">
-                    <h4>Desain Poster Promo 1</h4>
-                    <p>Desain visual promosi dengan komposisi warna dan tata letak yang menarik perhatian pembeli.</p>
-                    <span class="portfolio-link-btn">Buka Poster Langsung <i class="fas fa-external-link-alt"></i></span>
+                    <h4>Poster Dzikir</h4>
+                    <p>Desain poster edukasi & materi islami yang estetis.</p>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
                 </div>
             </a>
 
-            <a href="https://drive.google.com/file/d/1oOaDDuIph7gN7sbdbUseIwyxWFaSyc4_/view?usp=drivesdk" target="_blank" class="portfolio-card">
+            <a href="paketumroh.png" target="_blank" class="portfolio-card">
+                <div class="portfolio-img"><i class="fas fa-image"></i></div>
+                <div class="portfolio-info">
+                    <h4>Poster Paket Umroh</h4>
+                    <p>Visual promosi penawaran produk jasa perjalanan.</p>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
+                </div>
+            </a>
+
+            <a href="posterfnb.png" target="_blank" class="portfolio-card">
+                <div class="portfolio-img"><i class="fas fa-image"></i></div>
+                <div class="portfolio-info">
+                    <h4>Poster FnB</h4>
+                    <p>Desain promosi makanan & minuman menggugah selera.</p>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
+                </div>
+            </a>
+
+            <a href="banner.png" target="_blank" class="portfolio-card">
                 <div class="portfolio-img"><i class="fas fa-bullhorn"></i></div>
                 <div class="portfolio-info">
-                    <h4>Desain Poster Promo 2</h4>
-                    <p>Materi visual promosi produk/iklan yang dirancang untuk memperkuat branding.</p>
-                    <span class="portfolio-link-btn">Buka Poster Langsung <i class="fas fa-external-link-alt"></i></span>
+                    <h4>Banner Promosi</h4>
+                    <p>Banner promosi digital / cetak untuk campaign bisnis.</p>
+                    <span class="portfolio-link-btn">Lihat Desain <i class="fas fa-external-link-alt"></i></span>
                 </div>
             </a>
         </div>
     </section>
 
-    <!-- BRANDS PARTNER COLLABORATION -->
+    <!-- BRANDS PARTNER LOGO REVISI (GAMBAR LANGSUNG) -->
     <div style="max-width: 1250px; margin: 0 auto; padding: 0 8%;">
         <div class="brands-section">
             <h3>Brand & Partner Yang Pernah Bekerja Sama</h3>
             <div class="brands-grid">
-                <div class="brand-badge"><i class="fas fa-briefcase"></i> MEDDIA ILMU</div>
-                <div class="brand-badge"><i class="fas fa-tools"></i> Bengkel Pandawa Andara</div>
-                <div class="brand-badge"><i class="fas fa-plane-departure"></i> Unity Tour</div>
-                <div class="brand-badge"><i class="fas fa-kaaba"></i> Jejak Ruhama Multazam</div>
-                <div class="brand-badge"><i class="fas fa-utensils"></i> Mama Yid</div>
-                <div class="brand-badge"><i class="fas fa-cut"></i> Chop Chop</div>
+                <img src="pandawa.png" alt="Bengkel Pandawa" class="brand-logo-img">
+                <img src="unity.png" alt="Unity Tour" class="brand-logo-img">
+                <img src="media.png" alt="Meddia Ilmu" class="brand-logo-img">
+                <img src="chopchop.png" alt="Chop Chop" class="brand-logo-img">
+                <img src="mamayoo.png" alt="Mama Yid" class="brand-logo-img">
             </div>
         </div>
     </div>
@@ -498,7 +569,7 @@
     <section id="services">
         <div class="section-title">
             <h2>Daftar Harga & Paket Promo</h2>
-            <p>🔥 PAKET PROMO KEMERDEKAAN - DISKON 50% OFF 🔥</p>
+            <p>🔥 SPECIAL KEMERDEKAAN 🔥</p>
         </div>
 
         <div class="category-tabs">
@@ -574,7 +645,7 @@
             </div>
         </div>
 
-        <!-- CATEGORY 2: VIDEO EDITING -->
+        <!-- CATEGORY 2: VIDEO EDITING (DENGAN REVISI KETERANGAN BARU) -->
         <div id="cat-video" class="category-content">
             <div class="pricing-grid">
                 <div class="pricing-card">
@@ -582,7 +653,7 @@
                         <h3>Subtitle Only</h3>
                         <p style="font-size:0.85rem; color:var(--text-muted);">Penambahan subtitle rapi dan mudah dibaca.</p>
                     </div>
-                    <div class="pricing-price"><span class="price-current">Rp 30.000</span></div>
+                    <div class="pricing-price"><span class="price-current">Rp 30.000 / video</span></div>
                     <div class="card-actions">
                         <button class="btn-detail-paket" onclick="openDetailModal('subtitle')">Detail Paket</button>
                         <button class="btn-order-card" onclick="openOrderModal('Subtitle Only')">Pesan Sekarang</button>
@@ -687,7 +758,7 @@
         <div id="cat-smm" class="category-content">
             <div class="pricing-grid">
                 <div class="pricing-card featured">
-                    <span class="pricing-badge">PROMO KEMERDEKAAN</span>
+                    <span class="pricing-badge">PROMO SPECIAL</span>
                     <div class="pricing-header">
                         <h3>Starter Package</h3>
                         <p style="font-size:0.85rem; color:var(--text-muted);">Cocok untuk UMKM atau bisnis yang baru mulai.</p>
@@ -716,16 +787,16 @@
         </div>
     </section>
 
-    <!-- CONTACT INFO -->
+    <!-- CONTACT INFO REVISI (TANPA TAMPILKAN ALAMAT TEKS LANGSUNG) -->
     <section id="contact">
         <div class="contact-info-card">
-            <h2>Informasi Kontak Resmi</h2>
-            <p style="color:var(--text-muted);">Semua pemesanan & diskusi transaksi dilakukan langsung melalui WhatsApp. Kontak kami lainnya:</p>
+            <h2>Informasi Kontak</h2>
+            <p style="color:var(--text-muted);">Hubungi kami secara langsung melalui tautan resmi di bawah ini:</p>
             
             <div class="contact-info-list">
-                <a href="mailto:historyink.id@gmail.com" class="info-pill"><i class="fas fa-envelope" style="color:var(--accent-orange);"></i> historyink.id@gmail.com</a>
-                <a href="https://www.linkedin.com/in/dwika-putri-supandi-908b97237/" target="_blank" class="info-pill"><i class="fab fa-linkedin" style="color:#0A66C2;"></i> LinkedIn Dwika Putri</a>
-                <a href="https://www.instagram.com/kaworks" target="_blank" class="info-pill"><i class="fab fa-instagram" style="color:#E4405F;"></i> @kaworks</a>
+                <a href="mailto:historyink.id@gmail.com" class="info-pill"><i class="fas fa-envelope" style="color:var(--accent-orange);"></i> Email Kami</a>
+                <a href="https://www.linkedin.com/in/dwika-putri-supandi-908b97237/" target="_blank" class="info-pill"><i class="fab fa-linkedin" style="color:#0A66C2;"></i> LinkedIn Profile</a>
+                <a href="https://www.instagram.com/kaworks" target="_blank" class="info-pill"><i class="fab fa-instagram" style="color:#E4405F;"></i> Instagram Portfolio</a>
             </div>
         </div>
     </section>
@@ -823,9 +894,9 @@
 
     <!-- SCRIPT LOGIC -->
     <script>
-        // LINK GOOGLE APPS SCRIPT SUDAH LANGSUNG TERPASANG LENGKAP!
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAiJuHRpgWZP4wYmR6ZDn7Z_ytVHqUk_p8X1HFv5zvRg39bI20XZHHvBcUYBHUqrZCDg/exec";
 
+        // DATA PACKAGE DETAIL SESUAI DOKUMEN REVISI BARU
         const packageDetails = {
             poster: {
                 title: "Instagram Poster",
@@ -864,24 +935,24 @@
             },
             video1: {
                 title: "1 TikTok / Reels Video",
-                dapatkan: ["Subtitle & Transisi", "Color adjustment & Music", "Sound effect & Export Full HD"],
-                siapkan: ["Mentahan video (Durasi maks 60 detik)", "Konsep / Referensi"],
+                dapatkan: ["Subtitle", "Color adjustment", "Music & Sound effect", "Transisi & Export Full HD"],
+                siapkan: ["Mentahan video (Durasi maks 60 detik)"],
                 estimasi: "1-2 hari kerja",
-                syarat: ["Durasi maksimal video 60 detik."]
+                syarat: ["Durasi maksimal 60 detik.", "DP 50% di awal."]
             },
             video3: {
                 title: "Paket 3 Video Short",
                 dapatkan: ["3 Video Editing", "Subtitle & Sound effect", "Export Full HD"],
                 siapkan: ["Mentahan video 3 konten"],
                 estimasi: "2-4 hari kerja",
-                syarat: ["Cocok untuk kebutuhan konten mingguan."]
+                syarat: ["Durasi maksimal 60 detik.", "DP 50% di awal.", "Proses pengerjaan dilakukan bertahap selama periode estimasi masa kerja."]
             },
             video5: {
                 title: "Paket 5 Video Short",
-                dapatkan: ["5 Video Editing", "Subtitle & Motion sederhana", "Color correction", "Export Full HD"],
+                dapatkan: ["5 Video Editing", "Subtitle", "Motion sederhana & Color correction", "Export Full HD"],
                 siapkan: ["Mentahan video 5 konten"],
                 estimasi: "4-7 hari kerja",
-                syarat: ["Proses pengerjaan dilakukan bertahap."]
+                syarat: ["Durasi maksimal 60 detik.", "DP 50% di awal.", "Proses pengerjaan dilakukan bertahap selama periode estimasi masa kerja."]
             },
             ads_setup: {
                 title: "Campaign Setup Meta Ads",
