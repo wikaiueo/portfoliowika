@@ -35,7 +35,7 @@
             line-height: 1.6;
         }
 
-        /* NAVBAR (REVISI: TANPA TOMBOL HUBUNGI SAYA) */
+        /* NAVBAR */
         nav {
             display: flex;
             justify-content: space-between;
@@ -199,7 +199,7 @@
         .section-title h2 { font-size: 2.2rem; font-weight: 800; color: var(--accent-sage-dark); }
         .section-title p { color: var(--text-muted); margin-top: 0.4rem; }
 
-        /* PORTFOLIO GRID & POPUP BUTTONS */
+        /* PORTFOLIO GRID */
         .portfolio-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem;
         }
@@ -229,7 +229,7 @@
             display: flex; align-items: center; gap: 0.4rem;
         }
 
-        /* BRANDS PARTNER LOGOS (REVISI: UKURAN SERAGAM DAN RAPI) */
+        /* BRANDS LOGO */
         .brands-section {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 28px; padding: 2.5rem; text-align: center; margin: 2rem 0;
@@ -237,35 +237,20 @@
 
         .brands-section h3 { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2rem; }
         .brands-grid { 
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-            align-items: center; 
-            gap: 3rem; 
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3rem; 
         }
         
         .brand-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 50px;
-            width: 140px;
+            display: flex; align-items: center; justify-content: center;
+            height: 50px; width: 140px;
         }
 
         .brand-logo-img {
-            max-height: 40px;
-            max-width: 100%;
-            width: auto;
-            object-fit: contain;
-            filter: grayscale(20%);
-            transition: 0.3s;
-            mix-blend-mode: multiply;
+            max-height: 40px; max-width: 100%; width: auto; object-fit: contain;
+            filter: grayscale(20%); transition: 0.3s; mix-blend-mode: multiply;
         }
 
-        .brand-logo-img:hover {
-            filter: grayscale(0%);
-            transform: scale(1.08);
-        }
+        .brand-logo-img:hover { filter: grayscale(0%); transform: scale(1.08); }
 
         /* CATEGORY TABS & PRICING */
         .category-tabs { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
@@ -326,7 +311,7 @@
         .comp-column ul li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; }
         .comp-column ul li i { color: var(--accent-sage); }
 
-        /* CONTACT INFO REVISI (TEKS DIBUAT SINGKAT: Email, LinkedIn, Instagram) */
+        /* CONTACT INFO */
         .contact-info-card {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 28px; padding: 3rem; text-align: center;
@@ -343,7 +328,7 @@
 
         .info-pill:hover { border-color: var(--accent-sage); transform: translateY(-3px); }
 
-        /* MODALS POP-UP (GENERAL, ORDER, DETAIL, & MEDIA PREVIEW) */
+        /* MODALS POP-UP */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(44, 53, 49, 0.75); backdrop-filter: blur(8px);
@@ -359,7 +344,7 @@
             overflow-y: auto; padding: 2.2rem; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
 
-        /* MEDIA PREVIEW POP-UP STYLES */
+        /* MEDIA PREVIEW POP-UP */
         .media-modal-container {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 24px; width: 100%; max-width: 800px; padding: 1.5rem;
@@ -378,15 +363,11 @@
         }
 
         .media-preview-box img {
-            max-width: 100%;
-            max-height: 75vh;
-            object-fit: contain;
+            max-width: 100%; max-height: 75vh; object-fit: contain;
         }
 
         .media-preview-box video {
-            width: 100%;
-            max-height: 75vh;
-            outline: none;
+            width: 100%; max-height: 75vh; outline: none; border-radius: 12px;
         }
 
         .modal-close {
@@ -485,7 +466,7 @@
         </div>
     </div>
 
-    <!-- PORTOFOLIO KARYA (REVISI: POP-UP LIGHTBOX PADA JENDELA YANG SAMA) -->
+    <!-- PORTOFOLIO KARYA -->
     <section id="portfolio">
         <div class="section-title">
             <h2>Portofolio Karya</h2>
@@ -564,7 +545,7 @@
         </div>
     </section>
 
-    <!-- BRANDS PARTNER LOGO (REVISI: UKURAN PRESISI & KONSISTEN) -->
+    <!-- BRANDS LOGO -->
     <div style="max-width: 1250px; margin: 0 auto; padding: 0 8%;">
         <div class="brands-section">
             <h3>Brand & Partner Yang Pernah Bekerja Sama</h3>
@@ -800,7 +781,7 @@
         </div>
     </section>
 
-    <!-- CONTACT INFO (REVISI: TEKS SINGKAT SURF) -->
+    <!-- CONTACT INFO -->
     <section id="contact">
         <div class="contact-info-card">
             <h2>Informasi Kontak</h2>
@@ -818,7 +799,7 @@
         <p>&copy; 2026 Portfolio Wika. All rights reserved.</p>
     </footer>
 
-    <!-- POP-UP MODAL PREVIEW MEDIA (JENDELA YANG SAMA) -->
+    <!-- POP-UP MODAL PREVIEW MEDIA -->
     <div class="modal-overlay" id="mediaModal">
         <div class="media-modal-container">
             <button class="modal-close" onclick="closeMediaModal()"><i class="fas fa-times"></i></button>
@@ -914,7 +895,7 @@
         </div>
     </div>
 
-    <!-- SCRIPT LOGIC PERBAIKAN POP-UP & MEDIA -->
+    <!-- SCRIPT LOGIC (PERBAIKAN FITUR ROTASI & PEMUTARAN VIDEO) -->
     <script>
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAiJuHRpgWZP4wYmR6ZDn7Z_ytVHqUk_p8X1HFv5zvRg39bI20XZHHvBcUYBHUqrZCDg/exec";
 
@@ -998,13 +979,18 @@
             }
         };
 
-        // MEDIA POP-UP FUNCTION
+        // PERBAIKAN UTAMA: FUNGSI PEMUTAR MEDIA POP-UP
         function openMediaModal(type, url, title) {
             document.getElementById('mediaTitle').innerText = title;
             const container = document.getElementById('mediaContainer');
             
             if (type === 'video') {
-                container.innerHTML = `<video controls autoplay style="max-height: 70vh; width: 100%; border-radius: 12px;"><source src="${url}" type="video/mp4">Browser kamu tidak mendukung video player.</video>`;
+                // Atribut muted & playsinline ditambahkan agar browser meloloskan pemutaran video
+                container.innerHTML = `
+                    <video id="activeVideoPlayer" controls autoplay muted playsinline preload="auto" style="max-height: 70vh; width: 100%; border-radius: 12px; background: #000;">
+                        <source src="${url}" type="video/mp4">
+                        Browser kamu tidak mendukung pemutaran video ini.
+                    </video>`;
             } else {
                 container.innerHTML = `<img src="${url}" alt="${title}" style="max-height: 70vh; width: auto; max-width: 100%; border-radius: 12px; object-fit: contain;">`;
             }
@@ -1014,6 +1000,11 @@
         }
 
         function closeMediaModal() {
+            const videoPlayer = document.getElementById('activeVideoPlayer');
+            if (videoPlayer) {
+                videoPlayer.pause();
+                videoPlayer.src = ""; // Menghentikan buffering memori video
+            }
             const container = document.getElementById('mediaContainer');
             container.innerHTML = '';
             document.getElementById('mediaModal').classList.remove('active');
