@@ -18,6 +18,7 @@
             --accent-sage: #5F7A61;
             --accent-sage-dark: #445945;
             --accent-orange: #E07A5F;
+            --accent-orange-hover: #D0694E;
             --white: #FFFFFF;
         }
 
@@ -48,102 +49,167 @@
         }
 
         .logo-container img {
-            height: 42px;
-            width: auto;
-            display: block;
-            mix-blend-mode: multiply; /* Menghilangkan sisa background putih */
+            height: 42px; width: auto; display: block;
+            mix-blend-mode: multiply;
         }
 
         .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
+            display: flex; align-items: center; gap: 1.5rem;
         }
 
         .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 1.8rem;
-            align-items: center;
+            display: flex; list-style: none; gap: 1.8rem; align-items: center;
         }
 
         .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 600;
-            transition: 0.3s;
+            color: var(--text-muted); text-decoration: none; font-weight: 600; transition: 0.3s;
         }
 
         .nav-links a:hover { color: var(--accent-sage-dark); }
 
         .search-box {
-            position: relative;
-            display: flex;
-            align-items: center;
+            position: relative; display: flex; align-items: center;
         }
 
         .search-box input {
             padding: 0.5rem 1rem 0.5rem 2.2rem;
-            border-radius: 20px;
-            border: 1px solid var(--card-border);
-            background: var(--white);
-            font-size: 0.85rem;
-            outline: none;
-            width: 160px;
-            transition: 0.3s;
+            border-radius: 20px; border: 1px solid var(--card-border);
+            background: var(--white); font-size: 0.85rem; outline: none;
+            width: 160px; transition: 0.3s;
         }
 
         .search-box input:focus { width: 210px; border-color: var(--accent-sage); }
         .search-box i { position: absolute; left: 0.8rem; color: var(--text-muted); font-size: 0.85rem; }
 
         .btn-nav-order {
-            background: var(--accent-orange);
-            color: var(--white) !important;
-            padding: 0.55rem 1.3rem;
-            border-radius: 30px;
-            font-weight: 700 !important;
-            border: none; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            transition: 0.3s;
+            background: var(--accent-orange); color: var(--white) !important;
+            padding: 0.6rem 1.4rem; border-radius: 30px; font-weight: 700 !important;
+            border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: 0.3s; box-shadow: 0 4px 12px rgba(224, 122, 95, 0.2);
         }
 
-        .btn-nav-order:hover { background: #d0694e; transform: translateY(-2px); }
+        .btn-nav-order:hover { background: var(--accent-orange-hover); transform: translateY(-2px); }
 
-        /* HERO SECTION */
-        .hero-container {
-            padding: 8.5rem 8% 3rem;
-            max-width: 1250px; margin: 0 auto;
-            display: grid; grid-template-columns: 1fr 1fr;
-            gap: 2.5rem; align-items: center;
+        /* HERO SECTION REDESIGN (1 PAGE MAIN CARD + BIGGER GREEN CARD BELOW) */
+        .hero-section {
+            padding: 8rem 8% 2rem;
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
         }
 
-        .hero-text-card {
+        .hero-main-card {
             background: var(--card-bg);
-            padding: 3rem; border-radius: 32px;
             border: 1px solid var(--card-border);
+            border-radius: 36px;
+            padding: 4rem 3rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
         .hero-badge {
-            background: rgba(95, 122, 97, 0.15);
+            background: rgba(95, 122, 97, 0.12);
             color: var(--accent-sage-dark);
-            padding: 0.4rem 1.2rem; border-radius: 30px;
-            font-size: 0.85rem; font-weight: 700;
-            display: inline-block; margin-bottom: 1.2rem;
+            padding: 0.5rem 1.4rem;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1.5rem;
         }
 
-        .hero h1 { font-size: 2.4rem; font-weight: 800; color: var(--accent-sage-dark); margin-bottom: 1rem; }
-        .hero h1 span { color: var(--accent-orange); }
-        .hero p { color: var(--text-muted); font-size: 1rem; margin-bottom: 1.8rem; }
+        .hero-main-card h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent-sage-dark);
+            line-height: 1.3;
+            max-width: 900px;
+            margin-bottom: 1.2rem;
+        }
 
-        .hero-image-card {
+        .hero-main-card h1 span { color: var(--accent-orange); }
+
+        .hero-main-card p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 720px;
+            margin-bottom: 2.2rem;
+        }
+
+        .btn-hero-orange {
+            background: var(--accent-orange);
+            color: var(--white);
+            padding: 0.95rem 2.4rem;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 6px 20px rgba(224, 122, 95, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-hero-orange:hover {
+            background: var(--accent-orange-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(224, 122, 95, 0.4);
+        }
+
+        /* BANNER HIJAU DI BAWAHNYA (LEBIH BESAR & ELEGAN) */
+        .hero-banner-green {
             background: var(--accent-sage);
-            border-radius: 32px; padding: 2.5rem;
-            color: var(--white); display: flex;
-            flex-direction: column; justify-content: space-between;
-            min-height: 380px; box-shadow: 0 12px 30px rgba(95, 122, 97, 0.2);
+            border-radius: 36px;
+            padding: 3.5rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 15px 35px rgba(95, 122, 97, 0.2);
+            flex-wrap: wrap;
+            gap: 2rem;
         }
 
-        .hero-image-card h2 { font-size: 2rem; font-weight: 800; line-height: 1.3; }
+        .banner-text h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            opacity: 0.9;
+            margin-bottom: 0.4rem;
+        }
+
+        .banner-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .banner-pills {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pill-item {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 0.7rem 1.4rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
 
         /* SECTION TITLES */
         section { padding: 4rem 8%; max-width: 1250px; margin: 0 auto; }
@@ -153,25 +219,20 @@
 
         /* PORTFOLIO GRID */
         .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.8rem;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem;
         }
 
         .portfolio-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px; overflow: hidden;
-            text-decoration: none; color: var(--text-main);
-            transition: 0.3s; display: flex; flex-direction: column;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 20px; overflow: hidden; text-decoration: none;
+            color: var(--text-main); transition: 0.3s; display: flex; flex-direction: column;
         }
 
         .portfolio-card:hover { transform: translateY(-5px); border-color: var(--accent-sage); }
 
         .portfolio-img {
             height: 190px; background: var(--accent-sage);
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
             color: var(--white); gap: 0.6rem;
         }
 
@@ -185,24 +246,19 @@
             display: flex; align-items: center; gap: 0.4rem;
         }
 
-        /* BRANDS / CLIENTS SECTION */
+        /* BRANDS COLLABORATION */
         .brands-section {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 28px; padding: 2.5rem;
-            text-align: center; margin: 2rem 0;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 28px; padding: 2.5rem; text-align: center; margin: 2rem 0;
         }
 
         .brands-section h3 { font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
         .brands-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.8rem; }
         
         .brand-badge {
-            background: var(--white);
-            border: 1px solid var(--card-border);
-            padding: 0.8rem 1.5rem; border-radius: 16px;
-            font-weight: 800; color: var(--accent-sage-dark);
-            font-size: 0.95rem; box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-            display: flex; align-items: center; gap: 0.5rem;
+            background: var(--white); border: 1px solid var(--card-border);
+            padding: 0.8rem 1.5rem; border-radius: 16px; font-weight: 800;
+            color: var(--accent-sage-dark); font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;
         }
 
         /* CATEGORY TABS & PRICING */
@@ -210,8 +266,8 @@
 
         .tab-btn {
             background: var(--card-bg); border: 1px solid var(--card-border);
-            color: var(--text-muted); padding: 0.75rem 1.6rem;
-            border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.3s;
+            color: var(--text-muted); padding: 0.75rem 1.6rem; border-radius: 30px;
+            font-weight: 700; cursor: pointer; transition: 0.3s;
         }
 
         .tab-btn.active, .tab-btn:hover { background: var(--accent-sage); color: var(--white); border-color: transparent; }
@@ -223,8 +279,7 @@
         .pricing-card {
             background: var(--card-bg); border: 1px solid var(--card-border);
             border-radius: 24px; padding: 2rem 1.6rem; position: relative;
-            display: flex; flex-direction: column; justify-content: space-between;
-            transition: 0.3s;
+            display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s;
         }
 
         .pricing-card.featured { background: #EBF0EC; border: 2px solid var(--accent-sage); }
@@ -276,9 +331,8 @@
         
         .info-pill {
             background: var(--white); border: 1px solid var(--card-border);
-            padding: 0.8rem 1.6rem; border-radius: 30px;
-            color: var(--text-main); text-decoration: none; font-weight: 700;
-            display: flex; align-items: center; gap: 0.6rem; transition: 0.3s;
+            padding: 0.8rem 1.6rem; border-radius: 30px; color: var(--text-main);
+            text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 0.6rem; transition: 0.3s;
         }
 
         .info-pill:hover { border-color: var(--accent-sage); transform: translateY(-3px); }
@@ -308,7 +362,6 @@
         .modal-header h3 { font-size: 1.4rem; color: var(--accent-sage-dark); margin-bottom: 0.4rem; }
         .modal-header p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem; }
 
-        /* DETAIL PAKET MODAL CONTENT STYLES */
         .detail-section { margin-bottom: 1.2rem; text-align: left; }
         .detail-section h5 { font-size: 0.92rem; color: var(--accent-sage-dark); margin-bottom: 0.4rem; font-weight: 800; border-bottom: 1px dashed var(--card-border); padding-bottom: 0.2rem; }
         .detail-section ul { list-style: none; padding-left: 0.2rem; }
@@ -332,7 +385,8 @@
         footer { text-align: center; padding: 2rem 8%; border-top: 1px solid var(--card-border); color: var(--text-muted); font-size: 0.85rem; }
 
         @media (max-width: 900px) {
-            .hero-container { grid-template-columns: 1fr; padding-top: 7rem; }
+            .hero-main-card h1 { font-size: 2.1rem; }
+            .banner-text h2 { font-size: 1.8rem; }
             .nav-links, .search-box { display: none; }
             .ads-comparison-box { grid-template-columns: 1fr; }
         }
@@ -343,7 +397,6 @@
     <!-- NAVBAR -->
     <nav>
         <div class="logo-container">
-            <!-- LOGO TRANSPARAN SESUAI GAMBAR PDF -->
             <img src="logo-wika.png" alt="WIKA Portfolio" id="logoImg" onerror="this.outerHTML='<div style=\'font-weight:800;font-size:1.4rem;color:#445945;\'>Wika<span style=\'font-size:0.8rem;display:block;margin-top:-6px;letter-spacing:2px;color:#5F6862;\'>PORTFOLIO</span></div>'">
         </div>
 
@@ -364,28 +417,32 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
-    <div class="hero-container" id="about">
-        <div class="hero-text-card">
+    <!-- HERO SECTION (REVISED: FULL WIDTH WHITE CARD + BIGGER GREEN BANNER BELOW) -->
+    <div class="hero-section" id="about">
+        <!-- 1. BAGAN PUTIH SATU HALAMAN (UTAMA) -->
+        <div class="hero-main-card">
             <span class="hero-badge"><i class="fas fa-sparkles"></i> Digital Marketing Specialist</span>
             <h1>Menghubungkan <span>Desain Kreatif</span>, Short Video, & Performance Ads</h1>
             <p>Membantu brand milikmu tumbuh secara visual dan finansial lewat konten berkualitas tinggi serta strategi iklan yang terukur.</p>
-            <button class="btn-nav-order" style="padding: 0.8rem 1.8rem;" onclick="openOrderModal()">Mulai Konsultasi</button>
+            <button class="btn-hero-orange" onclick="openOrderModal()">
+                <i class="fab fa-whatsapp"></i> Mulai Konsultasi Sekarang
+            </button>
         </div>
 
-        <div class="hero-image-card">
-            <div>
-                <span style="text-transform: uppercase; letter-spacing: 2px; font-weight: 700; font-size: 0.8rem;">Visual & Growth</span>
-                <h2 style="margin-top: 0.5rem;">Visual Estetis.<br>Iklan Menghasilkan.</h2>
+        <!-- 2. BAGAN HIJAU DI BAWAHNYA (UKURAN LEBIH BESAR & PRESISI) -->
+        <div class="hero-banner-green">
+            <div class="banner-text">
+                <h3>Visual & Growth Specialist</h3>
+                <h2>Visual Estetis. Iklan Menghasilkan.</h2>
             </div>
-            <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
-                <span style="background: rgba(255,255,255,0.2); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600;"><i class="fas fa-check"></i> High Quality Design</span>
-                <span style="background: rgba(255,255,255,0.2); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.82rem; font-weight: 600;"><i class="fas fa-chart-line"></i> Meta Ads Expert</span>
+            <div class="banner-pills">
+                <div class="pill-item"><i class="fas fa-check-circle"></i> High Quality Design</div>
+                <div class="pill-item"><i class="fas fa-chart-line"></i> Meta Ads Expert</div>
             </div>
         </div>
     </div>
 
-    <!-- HASIL KARYA (PORTOFOLIO OUTSIDE FILE - DIRECT LINK) -->
+    <!-- HASIL KARYA (PORTOFOLIO OUTSIDE FILE) -->
     <section id="portfolio">
         <div class="section-title">
             <h2>Portofolio Karya</h2>
@@ -422,7 +479,7 @@
         </div>
     </section>
 
-    <!-- SECTION CLIENT BRAND COLLABORATION -->
+    <!-- BRANDS PARTNER COLLABORATION -->
     <div style="max-width: 1250px; margin: 0 auto; padding: 0 8%;">
         <div class="brands-section">
             <h3>Brand & Partner Yang Pernah Bekerja Sama</h3>
@@ -454,11 +511,10 @@
         <!-- CATEGORY 1: GRAPHIC DESIGN -->
         <div id="cat-graphic" class="category-content active">
             <div class="pricing-grid">
-                <!-- Poster -->
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>Instagram Poster</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Poster promosi profesional untuk media sosial[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Poster promosi profesional untuk media sosial.</p>
                     </div>
                     <div class="pricing-price">
                         <span class="price-strike">Rp 50.000</span>
@@ -470,12 +526,11 @@
                     </div>
                 </div>
 
-                <!-- Feed Carousel -->
                 <div class="pricing-card featured">
                     <span class="pricing-badge">PROMO 50%</span>
                     <div class="pricing-header">
                         <h3>Feed Carousel (5 Slides)</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Konten carousel Instagram untuk engagement tinggi[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Konten carousel Instagram untuk engagement tinggi.</p>
                     </div>
                     <div class="pricing-price">
                         <span class="price-strike">Rp 200.000</span>
@@ -487,11 +542,10 @@
                     </div>
                 </div>
 
-                <!-- Banner -->
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>Banner</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Desain banner digital & cetak promosi bisnis[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Desain banner digital & cetak promosi bisnis.</p>
                     </div>
                     <div class="pricing-price">
                         <span class="price-strike">Rp 198.000</span>
@@ -503,11 +557,10 @@
                     </div>
                 </div>
 
-                <!-- Menu Restaurant -->
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>Menu Restaurant</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Desain menu makanan/minuman profesional & jelas[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Desain menu makanan/minuman profesional & jelas.</p>
                     </div>
                     <div class="pricing-price">
                         <span class="price-strike">Rp 150.000</span>
@@ -524,11 +577,10 @@
         <!-- CATEGORY 2: VIDEO EDITING -->
         <div id="cat-video" class="category-content">
             <div class="pricing-grid">
-                <!-- Subtitle Only -->
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>Subtitle Only</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Penambahan subtitle rapi dan mudah dibaca[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Penambahan subtitle rapi dan mudah dibaca.</p>
                     </div>
                     <div class="pricing-price"><span class="price-current">Rp 30.000</span></div>
                     <div class="card-actions">
@@ -537,11 +589,10 @@
                     </div>
                 </div>
 
-                <!-- 1 Video Short -->
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>1 TikTok / Reels Video</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Editing video pendek TikTok / Reels / Shorts[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Editing video pendek TikTok / Reels / Shorts.</p>
                     </div>
                     <div class="pricing-price">
                         <span class="price-strike">Rp 100.000</span>
@@ -553,11 +604,10 @@
                     </div>
                 </div>
 
-                <!-- Paket 3 Video -->
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>Paket 3 Video</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Lebih hemat untuk kebutuhan konten mingguan[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Lebih hemat untuk kebutuhan konten mingguan.</p>
                     </div>
                     <div class="pricing-price"><span class="price-current">Rp 270.000</span></div>
                     <div class="card-actions">
@@ -566,12 +616,11 @@
                     </div>
                 </div>
 
-                <!-- Paket 5 Video -->
                 <div class="pricing-card featured">
                     <span class="pricing-badge">BEST VALUE</span>
                     <div class="pricing-header">
                         <h3>Paket 5 Video</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Paket editing untuk konten lebih konsisten[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Paket editing untuk konten lebih konsisten.</p>
                     </div>
                     <div class="pricing-price"><span class="price-current">Rp 450.000</span></div>
                     <div class="card-actions">
@@ -585,11 +634,10 @@
         <!-- CATEGORY 3: META ADS -->
         <div id="cat-meta" class="category-content">
             <div class="pricing-grid">
-                <!-- Campaign Setup -->
                 <div class="pricing-card">
                     <div class="pricing-header">
                         <h3>Campaign Setup</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Setup Meta Ads awal hingga siap tayang[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Setup Meta Ads awal hingga siap tayang.</p>
                     </div>
                     <div class="pricing-price"><span class="price-current">Rp 99.000</span></div>
                     <div class="card-actions">
@@ -598,14 +646,13 @@
                     </div>
                 </div>
 
-                <!-- Ads Management -->
                 <div class="pricing-card featured">
                     <span class="pricing-badge">RECOMMENDED</span>
                     <div class="pricing-header">
                         <h3>Ads Management</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Pengelolaan Meta Ads berkala selama 30 hari[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Pengelolaan Meta Ads berkala selama 30 hari.</p>
                     </div>
-                    <div class="pricing-price"><span class="price-current">Rp 1.500.000</span><span style="font-size:0.85rem; color:var(--text-muted);">/bulan[cite: 3]</span></div>
+                    <div class="pricing-price"><span class="price-current">Rp 1.500.000</span><span style="font-size:0.85rem; color:var(--text-muted);">/bulan</span></div>
                     <div class="card-actions">
                         <button class="btn-detail-paket" onclick="openDetailModal('ads_manage')">Detail Paket</button>
                         <button class="btn-order-card" onclick="openOrderModal('Ads Management Meta Ads')">Pesan Management</button>
@@ -613,43 +660,41 @@
                 </div>
             </div>
 
-            <!-- COMPARISON BOX META ADS (SESUAI REQUEST FILE PDF) -->
             <div class="ads-comparison-box">
                 <div class="comp-column">
                     <h4>Campaign Setup</h4>
                     <ul>
-                        <li><i class="fas fa-check"></i> Sekali setup[cite: 3]</li>
-                        <li><i class="fas fa-check"></i> Cocok untuk campaign baru[cite: 3]</li>
-                        <li><i class="fas fa-check"></i> Campaign siap tayang[cite: 3]</li>
-                        <li><i class="fas fa-times" style="color:#e07a5f;"></i> Tidak termasuk monitoring[cite: 3]</li>
+                        <li><i class="fas fa-check"></i> Sekali setup</li>
+                        <li><i class="fas fa-check"></i> Cocok untuk campaign baru</li>
+                        <li><i class="fas fa-check"></i> Campaign siap tayang</li>
+                        <li><i class="fas fa-times" style="color:#e07a5f;"></i> Tidak termasuk monitoring</li>
                     </ul>
                 </div>
 
                 <div class="comp-column">
                     <h4>Ads Management</h4>
                     <ul>
-                        <li><i class="fas fa-check"></i> Dikelola selama 30 hari[cite: 3]</li>
-                        <li><i class="fas fa-check"></i> Cocok untuk campaign yang sudah berjalan[cite: 3]</li>
-                        <li><i class="fas fa-check"></i> Monitoring & optimasi berkala[cite: 3]</li>
-                        <li><i class="fas fa-check"></i> Laporan mingguan & bulanan[cite: 3]</li>
+                        <li><i class="fas fa-check"></i> Dikelola selama 30 hari</li>
+                        <li><i class="fas fa-check"></i> Cocok untuk campaign yang sudah berjalan</li>
+                        <li><i class="fas fa-check"></i> Monitoring & optimasi berkala</li>
+                        <li><i class="fas fa-check"></i> Laporan mingguan & bulanan</li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <!-- CATEGORY 4: SOCIAL MEDIA MANAGEMENT -->
+        <!-- CATEGORY 4: SMM -->
         <div id="cat-smm" class="category-content">
             <div class="pricing-grid">
-                <!-- Starter Package -->
                 <div class="pricing-card featured">
                     <span class="pricing-badge">PROMO KEMERDEKAAN</span>
                     <div class="pricing-header">
                         <h3>Starter Package</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Cocok untuk UMKM atau bisnis yang baru mulai[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Cocok untuk UMKM atau bisnis yang baru mulai.</p>
                     </div>
                     <div class="pricing-price">
                         <span class="price-strike">Rp 2.000.000</span>
-                        <span class="price-current">Rp 999.000</span><span style="font-size:0.85rem; color:var(--text-muted);">/bulan[cite: 3]</span>
+                        <span class="price-current">Rp 999.000</span><span style="font-size:0.85rem; color:var(--text-muted);">/bulan</span>
                     </div>
                     <div class="card-actions">
                         <button class="btn-detail-paket" onclick="openDetailModal('smm_starter')">Detail Paket</button>
@@ -657,13 +702,12 @@
                     </div>
                 </div>
 
-                <!-- Growth Package -->
                 <div class="pricing-card" style="opacity:0.75;">
                     <div class="pricing-header">
                         <h3>Growth Package</h3>
-                        <p style="font-size:0.85rem; color:var(--text-muted);">Paket pengelolaan skala lanjut[cite: 3].</p>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">Paket pengelolaan skala lanjut.</p>
                     </div>
-                    <div class="pricing-price"><span class="price-current" style="color:var(--text-muted);">Coming Soon</span>[cite: 3]</div>
+                    <div class="pricing-price"><span class="price-current" style="color:var(--text-muted);">Coming Soon</span></div>
                     <div class="card-actions">
                         <button class="btn-order-card" disabled style="background:var(--card-border); cursor:not-allowed;">Segera Hadir</button>
                     </div>
@@ -672,16 +716,16 @@
         </div>
     </section>
 
-    <!-- INFO KONTAK & FOOTER -->
+    <!-- CONTACT INFO -->
     <section id="contact">
         <div class="contact-info-card">
             <h2>Informasi Kontak Resmi</h2>
-            <p style="color:var(--text-muted);">Semua pemesanan & diskusi transaksi dilakukan langsung melalui WhatsApp[cite: 3]. Kontak kami lainnya:</p>
+            <p style="color:var(--text-muted);">Semua pemesanan & diskusi transaksi dilakukan langsung melalui WhatsApp. Kontak kami lainnya:</p>
             
             <div class="contact-info-list">
-                <a href="mailto:historyink.id@gmail.com" class="info-pill"><i class="fas fa-envelope" style="color:var(--accent-orange);"></i> historyink.id@gmail.com[cite: 3]</a>
-                <a href="https://www.linkedin.com/in/dwika-putri-supandi-908b97237/" target="_blank" class="info-pill"><i class="fab fa-linkedin" style="color:#0A66C2;"></i> LinkedIn Dwika Putri[cite: 3]</a>
-                <a href="https://www.instagram.com/kaworks" target="_blank" class="info-pill"><i class="fab fa-instagram" style="color:#E4405F;"></i> @kaworks[cite: 3]</a>
+                <a href="mailto:historyink.id@gmail.com" class="info-pill"><i class="fas fa-envelope" style="color:var(--accent-orange);"></i> historyink.id@gmail.com</a>
+                <a href="https://www.linkedin.com/in/dwika-putri-supandi-908b97237/" target="_blank" class="info-pill"><i class="fab fa-linkedin" style="color:#0A66C2;"></i> LinkedIn Dwika Putri</a>
+                <a href="https://www.instagram.com/kaworks" target="_blank" class="info-pill"><i class="fab fa-instagram" style="color:#E4405F;"></i> @kaworks</a>
             </div>
         </div>
     </section>
@@ -690,25 +734,25 @@
         <p>&copy; 2026 Portfolio Wika. All rights reserved.</p>
     </footer>
 
-    <!-- MODAL DETAIL PAKET (SANGAT DETAIL MENGAMBIL DARI PDF) -->
+    <!-- MODAL DETAIL PAKET -->
     <div class="modal-overlay" id="detailModal">
         <div class="modal-container">
             <button class="modal-close" onclick="closeDetailModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <h3 id="detailTitle">Detail Paket</h3>
-                <p id="detailDesc">Rincian lengkap fasilitas, estimasi, dan ketentuan layanan[cite: 3].</p>
+                <p id="detailDesc">Rincian lengkap fasilitas, estimasi, dan ketentuan layanan.</p>
             </div>
             <div id="detailBody"></div>
         </div>
     </div>
 
-    <!-- MODAL FORM PEMESANAN (TERHUBUNG SPREADSHEET & WA) -->
+    <!-- MODAL FORM PEMESANAN -->
     <div class="modal-overlay" id="orderModal">
         <div class="modal-container">
             <button class="modal-close" onclick="closeOrderModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <h3>Form Pemesanan</h3>
-                <p>Silakan isi form ini untuk verifikasi rencana order kamu sebelum lanjut ke WhatsApp[cite: 3].</p>
+                <p>Silakan isi form ini untuk verifikasi rencana order kamu sebelum lanjut ke WhatsApp.</p>
             </div>
             
             <form id="orderForm" onsubmit="handleFormSubmission(event)">
@@ -777,12 +821,11 @@
         </div>
     </div>
 
-    <!-- SCRIPT TABS, MODAL DETAILS & SPREADSHEET AUTOMATION -->
+    <!-- SCRIPT LOGIC -->
     <script>
-        // PASTEKAN URL GOOGLE APPS SCRIPT SPREADSHEET KAMU DI SINI!
-        const GOOGLE_SCRIPT_URL = "PASTE_URL_GOOGLE_APPS_SCRIPT_DI_SINI";
+        // LINK GOOGLE APPS SCRIPT SUDAH LANGSUNG TERPASANG LENGKAP!
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAiJuHRpgWZP4wYmR6ZDn7Z_ytVHqUk_p8X1HFv5zvRg39bI20XZHHvBcUYBHUqrZCDg/exec";
 
-        // DATA RINCIAN DETAIL PAKET DARI DOKUMEN PDF
         const packageDetails = {
             poster: {
                 title: "Instagram Poster",
@@ -945,23 +988,21 @@
             const desc = document.getElementById('projectDesc').value;
             const fileUrl = document.getElementById('fileUrl').value;
 
-            // KIRIM KE GOOGLE SPREADSHEET
-            if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL !== "PASTE_URL_GOOGLE_APPS_SCRIPT_DI_SINI") {
-                const formData = new FormData();
-                formData.append('Nama', name);
-                formData.append('Email', email);
-                formData.append('Nomor_WhatsApp', waNum);
-                formData.append('Nama_Brand', brand);
-                formData.append('Layanan', service);
-                formData.append('Deadline', deadline);
-                formData.append('Deskripsi_Project', desc);
-                formData.append('Upload_File', fileUrl);
+            // KIRIM OTO KE SPREADSHEET
+            const formData = new FormData();
+            formData.append('Nama', name);
+            formData.append('Email', email);
+            formData.append('Nomor_WhatsApp', waNum);
+            formData.append('Nama_Brand', brand);
+            formData.append('Layanan', service);
+            formData.append('Deadline', deadline);
+            formData.append('Deskripsi_Project', desc);
+            formData.append('Upload_File', fileUrl);
 
-                fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData })
-                .catch(err => console.log('Spreadsheet err:', err));
-            }
+            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData })
+            .catch(err => console.log('Spreadsheet err:', err));
 
-            // FORMAT CHAT SAMA PERSIS DENGAN DOKUMEN PDF
+            // FORMAT PESAN AUTOMATIS WHATSAPP
             let text = `Halo Wika!\n`;
             text += `Saya ingin memesan layanan\n`;
             text += `Nama Customer: ${name}\n`;
