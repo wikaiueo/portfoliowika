@@ -980,36 +980,31 @@
         };
 
         // PERBAIKAN UTAMA: FUNGSI PEMUTAR MEDIA POP-UP
-        function openMediaModal(type, url, title) {
-            document.getElementById('mediaTitle').innerText = title;
-            const container = document.getElementById('mediaContainer');
-            
-            if (type === 'video') {
-                // Atribut muted & playsinline ditambahkan agar browser meloloskan pemutaran video
-                container.innerHTML = `
-                    <video id="activeVideoPlayer" controls autoplay muted playsinline preload="auto" style="max-height: 70vh; width: 100%; border-radius: 12px; background: #000;">
-                        <source src="${url}" type="video/mp4">
-                        Browser kamu tidak mendukung pemutaran video ini.
-                    </video>`;
-            } else {
-                container.innerHTML = `<img src="${url}" alt="${title}" style="max-height: 70vh; width: auto; max-width: 100%; border-radius: 12px; object-fit: contain;">`;
-            }
+       function openMediaModal(type, url, title) {
+    document.getElementById('mediaTitle').innerText = title;
+    const container = document.getElementById('mediaContainer');
+    
+    if (type === 'video') {
+        container.innerHTML = `
+            <video controls playsinline style="max-height: 70vh; width: 100%; border-radius: 12px; background: #000;">
+                <source src="${url}" type="video/mp4">
+                Browser kamu tidak mendukung pemutaran video ini.
+            </video>`;
+    } else {
+        container.innerHTML = `<img src="${url}" alt="${title}" style="max-height: 70vh; width: auto; max-width: 100%; border-radius: 12px; object-fit: contain;">`;
+    }
 
-            document.getElementById('mediaModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+    document.getElementById('mediaModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
 
-        function closeMediaModal() {
-            const videoPlayer = document.getElementById('activeVideoPlayer');
-            if (videoPlayer) {
-                videoPlayer.pause();
-                videoPlayer.src = ""; // Menghentikan buffering memori video
-            }
-            const container = document.getElementById('mediaContainer');
-            container.innerHTML = '';
-            document.getElementById('mediaModal').classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
+function closeMediaModal() {
+    const container = document.getElementById('mediaContainer');
+    // Menghapus elemen video secara total otomatis menghentikan audio & videonya
+    container.innerHTML = '';
+    document.getElementById('mediaModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
 
         function switchCategory(catName, evt) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
