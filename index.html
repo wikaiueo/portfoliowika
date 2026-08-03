@@ -366,8 +366,8 @@
             max-width: 100%; max-height: 75vh; object-fit: contain;
         }
 
-        .media-preview-box video {
-            width: 100%; max-height: 75vh; outline: none; border-radius: 12px;
+        .media-preview-box video, .media-preview-box iframe {
+            width: 100%; height: 60vh; border: none; border-radius: 12px;
         }
 
         .modal-close {
@@ -785,7 +785,7 @@
     <section id="contact">
         <div class="contact-info-card">
             <h2>Informasi Kontak</h2>
-            <p style="color:var(--text-muted);">Hubungi saya melalui tautan resmi di bawah ini:</p>
+            <p style="color:var(--text-muted);">Hubungi kami secara langsung melalui tautan resmi di bawah ini:</p>
             
             <div class="contact-info-list">
                 <a href="mailto:historyink.id@gmail.com" class="info-pill"><i class="fas fa-envelope" style="color:var(--accent-orange);"></i> Email</a>
@@ -895,9 +895,10 @@
         </div>
     </div>
 
-    <!-- SCRIPT LOGIC (PERBAIKAN FITUR ROTASI & PEMUTARAN VIDEO) -->
+    <!-- SCRIPT LOGIC REVISI DENGAN LINK GOOGLE SCRIPT BARU -->
     <script>
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAiJuHRpgWZP4wYmR6ZDn7Z_ytVHqUk_p8X1HFv5zvRg39bI20XZHHvBcUYBHUqrZCDg/exec";
+        // LINK APPS SCRIPT LATEST
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXzl9H97zr_q99IgRqO8k6fnHCLwCe30bIlz6oCc0Q7yYAH9fBFHscRvFLV-m19awIaA/exec";
 
         const packageDetails = {
             poster: {
@@ -979,32 +980,44 @@
             }
         };
 
-        // PERBAIKAN UTAMA: FUNGSI PEMUTAR MEDIA POP-UP
-       function openMediaModal(type, url, title) {
-    document.getElementById('mediaTitle').innerText = title;
-    const container = document.getElementById('mediaContainer');
-    
-    if (type === 'video') {
-        container.innerHTML = `
-            <video controls playsinline style="max-height: 70vh; width: 100%; border-radius: 12px; background: #000;">
-                <source src="${url}" type="video/mp4">
-                Browser kamu tidak mendukung pemutaran video ini.
-            </video>`;
-    } else {
-        container.innerHTML = `<img src="${url}" alt="${title}" style="max-height: 70vh; width: auto; max-width: 100%; border-radius: 12px; object-fit: contain;">`;
-    }
+        // FUNGSI MEDIA POP-UP HYBRID (Support File MP4, Google Drive & Youtube Link)
+        function openMediaModal(type, url, title) {
+            document.getElementById('mediaTitle').innerText = title;
+            const container = document.getElementById('mediaContainer');
+            
+            if (type === 'video') {
+                if (url.includes('drive.google.com') || url.includes('youtube.com') || url.includes('youtu.be')) {
+                    // Jika memasukkan link Drive atau YouTube Embed
+                    let embedUrl = url;
+                    if(url.includes('drive.google.com')) embedUrl = url.replace('/view', '/preview');
+                    container.innerHTML = `<iframe src="${embedUrl}" allow="autoplay" style="width:100%; height:65vh; border-radius:12px; background:#000;"></iframe>`;
+                } else {
+                    // Pemutaran MP4 Langsung
+                    container.innerHTML = `
+                        <video id="activeVideoPlayer" controls autoplay muted playsinline style="max-height: 70vh; width: 100%; border-radius: 12px; background: #000;">
+                            <source src="${url}" type="video/mp4">
+                            Browser kamu tidak mendukung pemutaran video ini.
+                        </video>`;
+                }
+            } else {
+                container.innerHTML = `<img src="${url}" alt="${title}" style="max-height: 70vh; width: auto; max-width: 100%; border-radius: 12px; object-fit: contain;">`;
+            }
 
-    document.getElementById('mediaModal').classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
+            document.getElementById('mediaModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
 
-function closeMediaModal() {
-    const container = document.getElementById('mediaContainer');
-    // Menghapus elemen video secara total otomatis menghentikan audio & videonya
-    container.innerHTML = '';
-    document.getElementById('mediaModal').classList.remove('active');
-    document.body.style.overflow = 'auto';
-}
+        function closeMediaModal() {
+            const videoPlayer = document.getElementById('activeVideoPlayer');
+            if (videoPlayer) {
+                videoPlayer.pause();
+                videoPlayer.src = "";
+            }
+            const container = document.getElementById('mediaContainer');
+            container.innerHTML = '';
+            document.getElementById('mediaModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
 
         function switchCategory(catName, evt) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -1089,7 +1102,7 @@ function closeMediaModal() {
             const desc = document.getElementById('projectDesc').value;
             const fileUrl = document.getElementById('fileUrl').value;
 
-            // KIRIM OTO KE SPREADSHEET
+            // KIRIM OTO KE SPREADSHEET BARU
             const formData = new FormData();
             formData.append('Nama', name);
             formData.append('Email', email);
@@ -1100,7 +1113,12 @@ function closeMediaModal() {
             formData.append('Deskripsi_Project', desc);
             formData.append('Upload_File', fileUrl);
 
-            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData })
+            fetch(GOOGLE_SCRIPT_URL, { 
+                method: 'POST', 
+                body: formData,
+                mode: 'no-cors'
+            })
+            .then(() => console.log('Data terkirim ke Spreadsheet'))
             .catch(err => console.log('Spreadsheet err:', err));
 
             // FORMAT PESAN AUTOMATIS WHATSAPP
@@ -1118,7 +1136,7 @@ function closeMediaModal() {
                 btn.disabled = false;
                 window.open(`https://wa.me/${phoneNumber}?text=${encodedText}`, '_blank');
                 closeOrderModal();
-            }, 500);
+            }, 800);
         }
     </script>
 </body>
